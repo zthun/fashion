@@ -7,12 +7,12 @@ errored.
 
 ## Exports
 
-| Export              | Description                                               |
-| ------------------- | --------------------------------------------------------- |
-| `ZAsyncDataLoading` | Renders its callback while the value is a loading symbol. |
-| `ZAsyncDataLoaded`  | Renders its callback with the loaded value.               |
-| `ZAsyncDataError`   | Renders its callback with an Error.                       |
-| `IZAsyncData`       | Shared value and render callback props.                   |
+| Export                                              | Kind      | Description                                               |
+| --------------------------------------------------- | --------- | --------------------------------------------------------- |
+| [`ZAsyncDataError`](./async-data-error.tsx#L13)     | Function  | Renders its callback with an Error.                       |
+| [`ZAsyncDataLoaded`](./async-data-loaded.tsx#L13)   | Function  | Renders its callback with the loaded value.               |
+| [`ZAsyncDataLoading`](./async-data-loading.tsx#L13) | Function  | Renders its callback while the value is a loading symbol. |
+| [`IZAsyncData`](./async-data.tsx#L9)                | Interface | Shared value and render callback props.                   |
 
 These components render an existing state; use `useAsyncState` from
 `@zthun/helpful-react` to perform the asynchronous work.

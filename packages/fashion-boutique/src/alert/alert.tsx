@@ -11,6 +11,9 @@ import type { IZComponentStyle } from "../component/component-style.mjs";
 import { useFashionTailor, useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for a themed feedback message.
+ */
 export interface IZAlert
   extends
     Omit<IZComponentHeading, "subHeading">,
@@ -18,9 +21,18 @@ export interface IZAlert
     IZComponentStyle,
     IZComponentFashion,
     IZComponentAvatar {
+  /**
+   * The message shown in the alert body.
+   */
   message?: ReactNode;
 }
 
+/**
+ * Renders a themed alert with a message and an optional title and avatar.
+ *
+ * @param props -
+ *        The alert content and appearance props.
+ */
 export function ZAlert(props: IZAlert) {
   const { error } = useFashionTheme();
   const tailor = useFashionTailor();

@@ -6,6 +6,9 @@ import { ZBreadcrumbsComponentModel } from "../breadcrumbs/breadcrumbs.cm.mjs";
  * The component model for the breadcrumb outlet.
  */
 export class ZBreadcrumbsOutletComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZBreadcrumbOutlet-root";
 
   /**

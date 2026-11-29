@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for errors.
+ */
 export function createFashionError() {
   return new ZFashionBuilder()
     .name("Error")

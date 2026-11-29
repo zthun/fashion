@@ -7,17 +7,20 @@ numeric RGB values.
 
 ## Exports
 
-| Export                        | Description                                                                           |
-| ----------------------------- | ------------------------------------------------------------------------------------- |
-| `ZColor`                      | CSS color type from csstype.                                                          |
-| `rgb`                         | Creates an rgba CSS string from red, green, blue, and optional alpha values.          |
-| `hsl`                         | Creates an hsla CSS string from hue, saturation, lightness, and optional alpha.       |
-| `hex`                         | Converts a numeric RGB color, including a hexadecimal literal, to an rgba CSS string. |
-| `black / white / transparent` | Functions returning opaque black, opaque white, or transparent black CSS colors.      |
-| `fromRgb / toRgb`             | Convert between RGB channels and a packed numeric color.                              |
-| `brighten`                    | Adds an amount to each numeric RGB channel, clamping channels to 0–255.               |
-| `luminance`                   | Calculates relative luminance from a numeric RGB color.                               |
-| `contrast`                    | Calculates the contrast ratio between two numeric RGB colors.                         |
+| Export                         | Kind       | Description                                                                           |
+| ------------------------------ | ---------- | ------------------------------------------------------------------------------------- |
+| [`fromRgb`](./color.mts#L21)   | Function   | Converts r, g, and b to a single numeric value.                                       |
+| [`toRgb`](./color.mts#L35)     | Function   | Converts a number to it's rgb counterparts.                                           |
+| [`brighten`](./color.mts#L55)  | Function   | Adds an amount to each numeric RGB channel, clamping channels to 0–255.               |
+| [`luminance`](./color.mts#L80) | Function   | Calculates relative luminance from a numeric RGB color.                               |
+| [`contrast`](./color.mts#L108) | Function   | Calculates the contrast ratio between two numeric RGB colors.                         |
+| [`hex`](./hex.mts#L17)         | Function   | Converts a numeric RGB color, including a hexadecimal literal, to an rgba CSS string. |
+| [`hsl`](./hsl.mts#L18)         | Function   | Creates an hsla CSS string from hue, saturation, lightness, and optional alpha.       |
+| [`rgb`](./rgb.mts#L19)         | Function   | Creates an rgba CSS string from red, green, blue, and optional alpha values.          |
+| [`transparent`](./rgb.mts#L33) | Constant   | Transparent color.                                                                    |
+| [`black`](./rgb.mts#L41)       | Constant   | Black.                                                                                |
+| [`white`](./rgb.mts#L49)       | Constant   | White.                                                                                |
+| [`ZColor`](./color.mts#L6)     | Type alias | CSS color type from csstype.                                                          |
 
 `rgb` clamps channels to 0–255 and rounds them down. `hsl` clamps saturation and
 lightness to 0–100; it retains the supplied hue. Both clamp alpha to 0–1, with a

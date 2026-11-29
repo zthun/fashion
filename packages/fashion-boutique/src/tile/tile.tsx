@@ -30,6 +30,12 @@ export interface IZTile
   onActivate?: () => void;
 }
 
+/**
+ * Renders an interactive themed box for a selectable action or item.
+ *
+ * @param props -
+ *        The tile content, appearance, and interaction props.
+ */
 export function ZTile(props: IZTile) {
   const { component } = useFashionTheme();
   const {

@@ -11,8 +11,17 @@ import type { IZFashionState } from "./fashion-state.mjs";
  * being the fallback for everything.
  */
 export class ZColorPicker implements ZRequiredDeep<Omit<IZFashion, "name">> {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param fashion -
+   *        The color scheme to resolve.
+   */
   public constructor(public fashion: IZFashion) {}
 
+  /**
+   * Resolves the idle colors, using the idle foreground for missing backgrounds and borders.
+   */
   public get idle() {
     const { fashion } = this;
     return {
@@ -31,14 +40,23 @@ export class ZColorPicker implements ZRequiredDeep<Omit<IZFashion, "name">> {
     };
   }
 
+  /**
+   * Resolves hover colors with idle fallbacks.
+   */
   public get hover() {
     return this._getStateWithFallbackToIdle(this.fashion.hover);
   }
 
+  /**
+   * Resolves focus colors with idle fallbacks.
+   */
   public get focus() {
     return this._getStateWithFallbackToIdle(this.fashion.focus);
   }
 
+  /**
+   * Resolves active colors with idle fallbacks.
+   */
   public get active() {
     return this._getStateWithFallbackToIdle(this.fashion.active);
   }

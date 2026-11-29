@@ -26,6 +26,9 @@ import { ZSuspenseProgress } from "../suspense/suspense-progress.js";
 import { useFashionTheme } from "../theme/fashion.mjs";
 import { ZH5 } from "../typography/typography.js";
 
+/**
+ * Props for a grid backed by a data source.
+ */
 export interface IZGridView<T = any>
   extends
     IZComponentStyle,
@@ -33,15 +36,33 @@ export interface IZGridView<T = any>
     IZComponentValueReadonly<IZDataRequest>,
     IZComponentHeading,
     IZComponentFooter {
+  /**
+   * Additional props for the grid that displays the records.
+   */
   GridProps?: Omit<IZGrid, "children">;
+  /**
+   * Additional props for the loading indicator.
+   */
   SuspenseProps?: Omit<IZSuspense, "disabled" | "name">;
 
+  /**
+   * Renders a retrieved record as a grid item.
+   */
   renderItem: (item: T, index: number) => ReactNode;
+  /**
+   * Renders a retrieval error.
+   */
   renderError?: (error: Error) => ReactNode;
 }
 
 const EmptyDataSource = new ZDataSourceStatic([]);
 
+/**
+ * Retrieves records from a data source and renders them in a grid.
+ *
+ * @param props -
+ *        The source, request, and rendering callbacks.
+ */
 export function ZGridView<T = any>(props: IZGridView<T>) {
   const {
     GridProps,

@@ -6,9 +6,10 @@ Request a fresh retrieval by rebuilding the current data request.
 
 ## Exports
 
-| Export                 | Description                                                          |
-| ---------------------- | -------------------------------------------------------------------- |
-| `ZRefresh / IZRefresh` | Refresh button with data request state and customizable ButtonProps. |
+| Export                           | Kind      | Description                                                              |
+| -------------------------------- | --------- | ------------------------------------------------------------------------ |
+| [`ZRefresh`](./refresh.tsx#L27)  | Function  | Renders a button that rebuilds the current request to trigger a refresh. |
+| [`IZRefresh`](./refresh.tsx#L14) | Interface | Props for refreshing a data request.                                     |
 
 The component emits a newly built request with the current settings. It does not
 retrieve data itself; pass the updated request to your data view.

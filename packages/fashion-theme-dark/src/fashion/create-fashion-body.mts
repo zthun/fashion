@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for the page background and its text.
+ */
 export function createFashionBody() {
   return new ZFashionBuilder()
     .name("Body")

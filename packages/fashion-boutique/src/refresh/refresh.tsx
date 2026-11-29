@@ -8,10 +8,22 @@ import type { IZComponentValue } from "../component/component-value.mjs";
 import { ZIconFontAwesome } from "../icon/icon-font-awesome.js";
 import { useFashionTheme } from "../theme/fashion.mjs";
 
+/**
+ * Props for refreshing a data request.
+ */
 export interface IZRefresh extends IZComponentValue<IZDataRequest> {
+  /**
+   * Props passed to the underlying refresh button.
+   */
   ButtonProps?: IZButton;
 }
 
+/**
+ * Renders a button that rebuilds the current request to trigger a refresh.
+ *
+ * @param props -
+ *        The request, change callback, and button props.
+ */
 export function ZRefresh(props: IZRefresh) {
   const { secondary } = useFashionTheme();
   const { ButtonProps = {}, value, onValueChange } = props;

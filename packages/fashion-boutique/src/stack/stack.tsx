@@ -19,10 +19,14 @@ import type { IZComponentHierarchy } from "../component/component-hierarchy.mjs"
 import type { IZComponentName } from "../component/component-name.mjs";
 import type { IZComponentOrientation } from "../component/component-orientation.mjs";
 import type { IZComponentStyle } from "../component/component-style.mjs";
+import type { IZComponentTabIndex } from "../component/component-tab-index.mjs";
 import type { IZComponentWidth } from "../component/component-width.mjs";
 import { useFashionDevice, useFashionTailor } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for arranging children using Flexbox.
+ */
 export interface IZStack
   extends
     IZComponentHierarchy,
@@ -31,19 +35,41 @@ export interface IZStack
     IZComponentDomEvents<HTMLDivElement>,
     IZComponentOrientation,
     IZComponentWidth<ZSizeVaried>,
-    IZComponentHeight<ZSizeVaried> {
+    IZComponentHeight<ZSizeVaried>,
+    IZComponentTabIndex {
+  /**
+   * The Flexbox alignment rules.
+   */
   align?: {
     items?: Property.AlignItems;
     content?: Property.AlignContent;
   };
+  /**
+   * The spacing between items.
+   */
   gap?: ZSizeFixed | ZSizeVoid;
+  /**
+   * The Flexbox justification rules.
+   */
   justify?: { content?: Property.JustifyContent };
+  /**
+   * Uses an inline flex container when enabled.
+   */
   inline?: boolean;
+  /**
+   * Controls whether items can wrap onto additional lines.
+   */
   wrap?: Property.FlexWrap;
 }
 
 const DimensionChart = createSizeChartVariedCss();
 
+/**
+ * Arranges children in a row or column using Flexbox.
+ *
+ * @param props -
+ *        The children and Flexbox layout settings.
+ */
 export function ZStack(props: IZStack) {
   const {
     className,
@@ -57,6 +83,7 @@ export function ZStack(props: IZStack) {
     wrap,
     height,
     width,
+    tabIndex,
     ...dom
   } = props;
   const device = useFashionDevice();
@@ -112,6 +139,7 @@ export function ZStack(props: IZStack) {
       data-orientation={orientation}
       data-name={name}
       data-inline={inline}
+      tabIndex={tabIndex}
     >
       {children}
     </div>

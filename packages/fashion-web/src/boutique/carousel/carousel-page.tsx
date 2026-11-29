@@ -1,6 +1,8 @@
 import {
+  ZAvatar,
   ZBox,
   ZBubble,
+  ZCard,
   ZCarousel,
   ZChoiceSelect,
   ZChoiceToggle,
@@ -18,12 +20,12 @@ import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 
 import { ZFashionRouteCarousel } from "../../routes.mjs";
-import { ZCardDemoComponent } from "../common/card-demo-component.js";
 
 /**
  * Represents a demo for carousels.
  *
- * @returns The JSX to render the alerts demo page.
+ * @returns
+ *        The JSX to render the alerts demo page.
  */
 export function ZCarouselPage() {
   const _brands = useMemo(() => ZBrandKnown.all(), []);
@@ -58,14 +60,14 @@ export function ZCarouselPage() {
   };
 
   return (
-    <ZCardDemoComponent
+    <ZCard
       className="ZCarouselPage-root"
       TitleProps={{
         heading: ZFashionRouteCarousel.name,
         subHeading: ZFashionRouteCarousel.description,
         avatar: (
-          <ZIconFontAwesome
-            name={ZFashionRouteCarousel.avatar}
+          <ZAvatar
+            value={ZFashionRouteCarousel.avatar}
             width={ZSizeFixed.Medium}
           />
         ),
@@ -119,6 +121,6 @@ export function ZCarouselPage() {
           />
         </ZStack>
       </ZBox>
-    </ZCardDemoComponent>
+    </ZCard>
   );
 }

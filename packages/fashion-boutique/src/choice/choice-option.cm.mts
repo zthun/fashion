@@ -8,7 +8,7 @@ export class ZChoiceOptionComponentModel extends ZCircusComponentModel {
    * Gets the value for the option.
    *
    * @returns
-   *      The value for the option.
+   *        The value for the option.
    */
   public value(): Promise<string | null> {
     return this.driver.attribute("data-value");

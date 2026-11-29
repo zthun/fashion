@@ -13,13 +13,16 @@ import { ZLabelComponentModel } from "../label/label.cm.mjs";
  * Represents the component model for a ZText component.
  */
 export class ZTextComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZText-root";
 
   /**
    * Gets the underlying input.
    *
    * @returns
-   *      The underlying input driver context.
+   *        The underlying input driver context.
    */
   private async _input(): Promise<IZCircusDriver> {
     try {

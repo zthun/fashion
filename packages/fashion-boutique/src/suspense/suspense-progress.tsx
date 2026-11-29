@@ -12,7 +12,13 @@ import { useFashionDevice, useFashionTheme } from "../theme/fashion.mjs";
 import { useCss, useKeyframes } from "../theme/styled.js";
 import type { IZSuspense } from "./suspense.mjs";
 
+/**
+ * Props for a progress bar that indicates ongoing work.
+ */
 export interface IZSuspenseProgress extends IZSuspense {
+  /**
+   * The responsive height preset for the progress bar.
+   */
   height?: ZDeviceValue<ZSizeVaried.Full | ZSizeFixed>;
 }
 
@@ -27,7 +33,8 @@ const HeightChart = createSizeChartFixedCss(
  * @param props -
  *        The properties for the component.
  *
- * @returns The jsx for the component.
+ * @returns
+ *        The jsx for the component.
  */
 export function ZSuspenseProgress(props: IZSuspenseProgress) {
   const { className, disabled, height, name, fashion } = props;

@@ -27,6 +27,9 @@ import {
 } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for a themed card with optional title and footer content.
+ */
 export interface IZCard
   extends
     IZComponentHierarchy,
@@ -35,6 +38,9 @@ export interface IZCard
     IZComponentName,
     IZComponentWidth,
     IZComponentHeight {
+  /**
+   * Props passed to the card's content title.
+   */
   TitleProps?: Omit<IZContentTitle, "className">;
 }
 
@@ -50,6 +56,12 @@ const HeightChart = {
   ...createSizeChartVoidCss(),
 };
 
+/**
+ * Renders content on a themed surface with an optional title and footer.
+ *
+ * @param props -
+ *        The card content and styling props.
+ */
 export function ZCard(props: IZCard) {
   const { surface } = useFashionTheme();
   const tailor = useFashionTailor();

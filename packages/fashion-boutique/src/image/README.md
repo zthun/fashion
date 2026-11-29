@@ -6,13 +6,15 @@ Display an image with size presets and a configurable object fit.
 
 ## Exports
 
-| Export          | Description                                  |
-| --------------- | -------------------------------------------- |
-| `ZImage`        | Image with responsive dimensions.            |
-| `IZImageSource` | Props for src, name, fit, width, and height. |
+| Export                                      | Kind      | Description                                         |
+| ------------------------------------------- | --------- | --------------------------------------------------- |
+| [`ZImage`](./image.tsx#L56)                 | Function  | Image with responsive dimensions.                   |
+| [`IZImageSource`](./image.tsx#L25)          | Interface | Props for src, name, fit, width, and height.        |
+| [`ZImageComponentModel`](./image.cm.mts#L6) | Class     | Represents the component model for an image source. |
 
-`name` supplies the image's alternative text. The default `fit` is `fill`; use
-`contain` or `cover` when appropriate.
+`name` supplies the image's alternative text. The default `fit` is `fill`. Use
+`contain` or `cover` to preserve the image’s aspect ratio, and set
+`display="block"` when you want a block-level image.
 
 ## Usage
 

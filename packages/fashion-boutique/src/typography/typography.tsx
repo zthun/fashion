@@ -17,23 +17,50 @@ import {
 } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Shared props for the heading and text presets.
+ */
 export interface IZTypographyNamed
   extends
     IZComponentHierarchy,
     IZComponentCompact,
     IZComponentDomEvents<HTMLElement>,
     IZComponentStyle {
+  /**
+   * The element or component to render.
+   */
   Element?: ElementType;
+  /**
+   * The color scheme used for the text.
+   */
   fashion?: IZFashion;
+  /**
+   * The identifier exposed through the data-name attribute.
+   */
   name?: string;
 }
 
+/**
+ * Named weights from thin (100) to black (900).
+ */
 export type FontWeight =
   "thin" | "light" | "regular" | "medium" | "bold" | "black";
 
+/**
+ * Props for responsive text with configurable size, weight, and transformation.
+ */
 export interface IZTypography extends IZTypographyNamed {
+  /**
+   * The text size preset.
+   */
   size?: ZSizeFixed;
+  /**
+   * The text weight preset.
+   */
   weight?: FontWeight;
+  /**
+   * The CSS text transformation, such as uppercase.
+   */
   transform?: Property.TextTransform;
 }
 
@@ -54,6 +81,14 @@ const WeightChart: Record<FontWeight, number> = {
   black: 900,
 };
 
+/**
+ * Creates responsive text styles from the active theme, tailor, and device.
+ *
+ * @param props -
+ *        The typography and color settings.
+ * @returns
+ *        The generated CSS class name.
+ */
 export function useTypographyCss(props: IZTypography) {
   const { inherit } = useFashionTheme();
 
@@ -103,6 +138,12 @@ export function useTypographyCss(props: IZTypography) {
   `);
 }
 
+/**
+ * Renders themed text with a configurable element, size, and weight.
+ *
+ * @param props -
+ *        The text, element, and appearance props.
+ */
 export function Typography(props: IZTypography) {
   const {
     Element = "div",
@@ -135,6 +176,9 @@ export function Typography(props: IZTypography) {
   );
 }
 
+/**
+ * Renders the level-one heading preset.
+ */
 export const ZH1 = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="h1"
@@ -145,6 +189,9 @@ export const ZH1 = ({ className, ...props }: IZTypographyNamed) => (
   />
 );
 
+/**
+ * Renders the level-two heading preset.
+ */
 export const ZH2 = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="h2"
@@ -155,6 +202,9 @@ export const ZH2 = ({ className, ...props }: IZTypographyNamed) => (
   />
 );
 
+/**
+ * Renders the level-three heading preset.
+ */
 export const ZH3 = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="h3"
@@ -165,6 +215,9 @@ export const ZH3 = ({ className, ...props }: IZTypographyNamed) => (
   />
 );
 
+/**
+ * Renders the level-four heading preset.
+ */
 export const ZH4 = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="h4"
@@ -175,6 +228,9 @@ export const ZH4 = ({ className, ...props }: IZTypographyNamed) => (
   />
 );
 
+/**
+ * Renders the uppercase level-five heading preset.
+ */
 export const ZH5 = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="h5"
@@ -186,6 +242,9 @@ export const ZH5 = ({ className, ...props }: IZTypographyNamed) => (
   />
 );
 
+/**
+ * Renders the uppercase level-six heading preset.
+ */
 export const ZH6 = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="h6"
@@ -197,6 +256,9 @@ export const ZH6 = ({ className, ...props }: IZTypographyNamed) => (
   />
 );
 
+/**
+ * Renders the regular-weight paragraph preset.
+ */
 export const ZParagraph = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="p"
@@ -207,6 +269,9 @@ export const ZParagraph = ({ className, ...props }: IZTypographyNamed) => (
   />
 );
 
+/**
+ * Renders the extra-small caption preset.
+ */
 export const ZCaption = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="sub"
@@ -217,6 +282,9 @@ export const ZCaption = ({ className, ...props }: IZTypographyNamed) => (
   />
 );
 
+/**
+ * Renders the bold subtitle preset.
+ */
 export const ZSubtitle = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="sub"
@@ -227,6 +295,9 @@ export const ZSubtitle = ({ className, ...props }: IZTypographyNamed) => (
   />
 );
 
+/**
+ * Renders the uppercase button text preset.
+ */
 export const ZButtonText = ({ className, ...props }: IZTypographyNamed) => (
   <Typography
     Element="div"

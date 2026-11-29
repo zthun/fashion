@@ -4,6 +4,9 @@ import { ZCircusActBuilder, ZCircusComponentModel } from "@zthun/cirque";
  * Represents the component model for the label.
  */
 export class ZLabelComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZLabel-root";
 
   /**

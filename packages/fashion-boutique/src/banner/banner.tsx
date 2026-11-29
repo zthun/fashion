@@ -8,9 +8,18 @@ import type { IZComponentStyle } from "../component/component-style.mjs";
 import { useFashionTailor, useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for the content and appearance of a banner.
+ */
 export interface IZBanner
   extends IZComponentHierarchy, IZComponentFashion, IZComponentStyle {}
 
+/**
+ * Renders a banner for page-wide content.
+ *
+ * @param props -
+ *        The banner content and styling props.
+ */
 export function ZBanner(props: IZBanner) {
   const { primary } = useFashionTheme();
   const tailor = useFashionTailor();

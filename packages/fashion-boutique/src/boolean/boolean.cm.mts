@@ -11,6 +11,9 @@ import { ZLabelComponentModel } from "../label/label.cm.mjs";
  * Represents a react component model for the ZBoolean component.
  */
 export class ZBooleanComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZBoolean-root";
 
   private async _input(): Promise<IZCircusDriver> {
@@ -37,7 +40,7 @@ export class ZBooleanComponentModel extends ZCircusComponentModel {
    * Gets the underlying label.
    *
    * @returns
-   *      The label for the boolean.  Null if there is no label.
+   *        The label for the boolean.  Null if there is no label.
    */
   public async label(): Promise<ZLabelComponentModel | null> {
     return ZCircusBy.optional(this.driver, ZLabelComponentModel);

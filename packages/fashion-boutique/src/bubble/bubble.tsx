@@ -22,6 +22,9 @@ import {
 } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for a circular themed container.
+ */
 export interface IZBubble
   extends
     IZComponentStyle,
@@ -29,9 +32,18 @@ export interface IZBubble
     IZComponentWidth<ZSizeFixed, ZSizeFixed>,
     IZComponentHierarchy,
     IZComponentFashion {
+  /**
+   * The inner spacing preset.
+   */
   padding?: ZSizeGap;
+  /**
+   * Controls the bubble border width.
+   */
   border?: ZSizeThickness;
 
+  /**
+   * Called when the bubble is activated by pointer or keyboard.
+   */
   onClick?: (event: MouseEvent | KeyboardEvent) => void;
 }
 
@@ -39,6 +51,12 @@ const WidthChart = {
   ...createSizeChartFixedCss(createSizeChartFixedGeometric(2, 1), "rem"),
 };
 
+/**
+ * Renders a circular themed container that can respond to activation.
+ *
+ * @param props -
+ *        The content, appearance, and activation props.
+ */
 export function ZBubble(props: IZBubble) {
   const device = useFashionDevice();
   const tailor = useFashionTailor();

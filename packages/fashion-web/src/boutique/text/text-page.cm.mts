@@ -9,6 +9,9 @@ import { trimEnd, trimStart } from "lodash-es";
  * The component model for the text demo page.
  */
 export class ZTextPageComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZTextPage-root";
 
   /**

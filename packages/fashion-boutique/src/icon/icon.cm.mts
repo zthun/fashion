@@ -4,6 +4,9 @@ import { ZCircusActBuilder, ZCircusComponentModel } from "@zthun/cirque";
  * The component model for font based icons.
  */
 export class ZIconComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZIcon-root";
 
   /**

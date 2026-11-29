@@ -6,10 +6,12 @@ Arrange content using Flexbox with configurable direction, gaps, and alignment.
 
 ## Exports
 
-| Export             | Description                                                                 |
-| ------------------ | --------------------------------------------------------------------------- |
-| `ZStack / IZStack` | Flex container with orientation, alignment, wrapping, and responsive sizes. |
-| `ZFlex / IZFlex`   | Flex item controlling basis, grow, and shrink.                              |
+| Export                       | Kind      | Description                                                                            |
+| ---------------------------- | --------- | -------------------------------------------------------------------------------------- |
+| [`ZFlex`](./flex.tsx#L31)    | Function  | Wraps content in a flex item with an adjustable basis, grow factor, and shrink factor. |
+| [`ZStack`](./stack.tsx#L73)  | Function  | Arranges children in a row or column using Flexbox.                                    |
+| [`IZFlex`](./flex.tsx#L10)   | Interface | Props for setting the flex behavior of a child.                                        |
+| [`IZStack`](./stack.tsx#L30) | Interface | Props for arranging children using Flexbox.                                            |
 
 A stack defaults to vertical orientation. Use `ZOrientation.Horizontal` for a
 row and `ZFlex` to distribute available space.

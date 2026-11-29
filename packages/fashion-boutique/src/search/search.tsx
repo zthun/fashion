@@ -8,9 +8,18 @@ import type { IZComponentValue } from "../component/component-value.mjs";
 import { ZIconFontAwesome } from "../icon/icon-font-awesome.js";
 import { ZTextInput } from "../text/text-input.js";
 
+/**
+ * Props for editing the search text in a data request.
+ */
 export interface IZSearch
   extends IZComponentValue<IZDataRequest>, IZComponentLabel, IZComponentName {}
 
+/**
+ * Renders a search field that updates a data request and returns it to its first page.
+ *
+ * @param props -
+ *        The request and change callback.
+ */
 export function ZSearch(props: IZSearch) {
   const { label = "Search", name, value, onValueChange } = props;
 

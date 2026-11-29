@@ -1,7 +1,9 @@
 import {
+  ZAvatar,
   ZBooleanSwitch,
   ZBox,
   ZCaption,
+  ZCard,
   ZChoiceSelect,
   ZChoiceToggle,
   ZGrid,
@@ -15,12 +17,12 @@ import { castArray } from "lodash-es";
 import { useMemo, useState } from "react";
 
 import { ZFashionRouteChoice } from "../../routes.mjs";
-import { ZCardDemoComponent } from "../common/card-demo-component.js";
 
 /**
  * Represents the tutorial for how to get started.
  *
- * @returns The JSX to render the alerts demo page.
+ * @returns
+ *        The JSX to render the alerts demo page.
  */
 export function ZChoicePage() {
   const allBrands = useMemo(() => ZBrandKnown.all(), []);
@@ -73,14 +75,14 @@ export function ZChoicePage() {
   );
 
   return (
-    <ZCardDemoComponent
+    <ZCard
       className="ZChoicePage-root"
       TitleProps={{
         heading: ZFashionRouteChoice.name,
         subHeading: ZFashionRouteChoice.description,
         avatar: (
-          <ZIconFontAwesome
-            name={ZFashionRouteChoice.avatar}
+          <ZAvatar
+            value={ZFashionRouteChoice.avatar}
             width={ZSizeFixed.Medium}
           />
         ),
@@ -171,6 +173,6 @@ export function ZChoicePage() {
           />
         </ZGrid>
       </ZBox>
-    </ZCardDemoComponent>
+    </ZCard>
   );
 }

@@ -2,16 +2,13 @@ import { Given, Then, When } from "@cucumber/cucumber";
 import assert from "assert";
 
 import { ZPopupPageComponentModel } from "../../src/boutique/popup/popup-page.cm.mjs";
-import {
-  ZFashionRouteBoutique,
-  ZFashionRoutePopup,
-} from "../../src/routes.mjs";
+import { ZFashionRoutePopup } from "../../src/routes.mjs";
 import type { ZFashionWorld } from "../fashion-world.mjs";
 
 Given(
   "I navigate to the popup demo page",
   async function (this: ZFashionWorld<ZPopupPageComponentModel>) {
-    await this.open(ZFashionRouteBoutique, ZFashionRoutePopup);
+    await this.open(ZFashionRoutePopup);
     this.parameters.page = await this.create(ZPopupPageComponentModel);
   },
 );

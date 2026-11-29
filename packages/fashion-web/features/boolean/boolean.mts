@@ -2,16 +2,13 @@ import { Given, Then, When } from "@cucumber/cucumber";
 import assert from "assert";
 
 import { ZBooleanPageComponentModel } from "../../src/boutique/boolean/boolean-page.cm.mjs";
-import {
-  ZFashionRouteBoolean,
-  ZFashionRouteBoutique,
-} from "../../src/routes.mjs";
+import { ZFashionRouteBoolean } from "../../src/routes.mjs";
 import type { ZFashionWorld } from "../fashion-world.mjs";
 
 Given(
   "I have navigated to the boolean demo page",
   async function (this: ZFashionWorld<ZBooleanPageComponentModel>) {
-    await this.open(ZFashionRouteBoutique, ZFashionRouteBoolean);
+    await this.open(ZFashionRouteBoolean);
     this.parameters.page = await this.create(ZBooleanPageComponentModel);
   },
 );

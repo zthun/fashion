@@ -6,11 +6,12 @@ Edit boolean values with a checkbox or switch.
 
 ## Exports
 
-| Export             | Description                                                           |
-| ------------------ | --------------------------------------------------------------------- |
-| `ZBooleanCheckbox` | Checkbox supporting true, false, and null for an indeterminate value. |
-| `ZBooleanSwitch`   | Switch for true or false values.                                      |
-| `IZBoolean`        | Shared value, label, disabled, required, and fashion props.           |
+| Export                                           | Kind      | Description                                                    |
+| ------------------------------------------------ | --------- | -------------------------------------------------------------- |
+| [`ZBooleanCheckbox`](./boolean-checkbox.tsx#L28) | Function  | Renders a checkbox that supports an indeterminate state.       |
+| [`ZBooleanSwitch`](./boolean-switch.tsx#L22)     | Function  | Renders a switch that supports an indeterminate state.         |
+| [`IZBoolean`](./boolean.mts#L12)                 | Interface | Shared value, label, disabled, required, and fashion props.    |
+| [`ZBooleanComponentModel`](./boolean.cm.mts#L13) | Class     | Represents a react component model for the ZBoolean component. |
 
 Use `value` and `onValueChange` to control the value. An indeterminate checkbox
 becomes checked when activated.

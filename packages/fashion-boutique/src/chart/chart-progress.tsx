@@ -24,9 +24,18 @@ const HeightChart = {
   ...createSizeChartFixedCss(createSizeChartFixedArithmetic(1, 1), "rem"),
 };
 
+/**
+ * Props for rendering chart points as progress bars.
+ */
 export interface IZChartProgress
   extends IZChart<IZDataPoint>, IZComponentHeight<ZSizeFixed> {}
 
+/**
+ * Displays a data point's current value as a portion of its total.
+ *
+ * @param props -
+ *        The data point and styling props.
+ */
 export function ZChartProgress(props: IZChartProgress) {
   const { secondary } = useFashionTheme();
   const device = useFashionDevice();

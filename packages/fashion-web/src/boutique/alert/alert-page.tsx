@@ -1,7 +1,9 @@
 import {
   ZAlert,
+  ZAvatar,
   ZBooleanSwitch,
   ZBox,
+  ZCard,
   ZGrid,
   ZH3,
   ZH4,
@@ -12,14 +14,14 @@ import { ZSizeFixed } from "@zthun/fashion-tailor";
 import { useState } from "react";
 
 import { ZFashionRouteAlert } from "../../routes.mjs";
-import { ZCardDemoComponent } from "../common/card-demo-component.js";
 import { ZChoiceDropDownFashion } from "../common/choice-drop-down-fashion.js";
 import { useFashionState } from "../common/use-fashion-state.mjs";
 
 /**
  * Represents a demo for booleans.
  *
- * @returns The JSX to render the alerts demo page.
+ * @returns
+ *        The JSX to render the alerts demo page.
  */
 export function ZAlertPage() {
   const [heading, setHeading] = useState(true);
@@ -27,14 +29,14 @@ export function ZAlertPage() {
   const [fashion, fashionName, setFashion] = useFashionState();
 
   return (
-    <ZCardDemoComponent
+    <ZCard
       className="ZAlertPage-root"
       TitleProps={{
         heading: ZFashionRouteAlert.name,
         subHeading: ZFashionRouteAlert.description,
         avatar: (
-          <ZIconFontAwesome
-            name={ZFashionRouteAlert.avatar}
+          <ZAvatar
+            value={ZFashionRouteAlert.avatar}
             width={ZSizeFixed.Medium}
           />
         ),
@@ -97,6 +99,6 @@ export function ZAlertPage() {
           name="fashion"
         />
       </ZBox>
-    </ZCardDemoComponent>
+    </ZCard>
   );
 }

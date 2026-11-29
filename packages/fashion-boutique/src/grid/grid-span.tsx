@@ -8,13 +8,34 @@ import type { IZComponentStyle } from "../component/component-style.mjs";
 import { useFashionDevice } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for setting a grid item's responsive start and end lines.
+ */
 export interface IZGridSpan extends IZComponentHierarchy, IZComponentStyle {
+  /**
+   * The starting column line.
+   */
   columnStart?: ZDeviceValue<Property.GridColumnStart>;
+  /**
+   * The ending column line.
+   */
   columnEnd?: ZDeviceValue<Property.GridColumnEnd>;
+  /**
+   * The starting row line.
+   */
   rowStart?: ZDeviceValue<Property.GridRowStart>;
+  /**
+   * The ending row line.
+   */
   rowEnd?: ZDeviceValue<Property.GridRowEnd>;
 }
 
+/**
+ * Places content across the configured CSS grid lines.
+ *
+ * @param props -
+ *        The content and responsive grid line settings.
+ */
 export function ZGridSpan(props: IZGridSpan) {
   const device = useFashionDevice();
 

@@ -9,6 +9,7 @@ import { css, firstDefined } from "@zthun/helpful-fn";
 import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
 import { useEffect } from "react";
 
+import type { IZComponentDisplay } from "../component/component-display.mjs";
 import type { IZComponentFashion } from "../component/component-fashion.mjs";
 import type { IZComponentName } from "../component/component-name.mjs";
 import type { IZComponentStyle } from "../component/component-style.mjs";
@@ -16,13 +17,23 @@ import type { IZComponentWidth } from "../component/component-width.mjs";
 import { useFashionDevice, useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Shared props for themed icons.
+ */
 export interface IZIcon
   extends
     IZComponentName,
     IZComponentStyle,
+    IZComponentDisplay,
     IZComponentWidth<ZSizeFixed>,
     IZComponentFashion {
+  /**
+   * Called when an interactive icon is activated by pointer or keyboard.
+   */
   onClick?: (event: MouseEvent | KeyboardEvent) => void;
+  /**
+   * Content to show in the icon's tooltip.
+   */
   tooltip?: ReactNode;
 }
 
@@ -31,15 +42,33 @@ const IconSizeChart = createSizeChartFixedCss(
   "rem",
 );
 
+/**
+ * Builds the shared responsive styles for an icon.
+ *
+ * @param props -
+ *        The props that control display, size, colors, and interactivity.
+ * @returns
+ *        The generated CSS class name.
+ */
 export function useIconStyles(props: IZIcon) {
   const { inherit } = useFashionTheme();
   const device = useFashionDevice();
-  const { width = ZSizeFixed.Small, fashion, onClick } = props;
+  const {
+    width = ZSizeFixed.Small,
+    fashion,
+    onClick,
+    display = "inline-block",
+  } = props;
   const _width = new ZDeviceValues(width, ZSizeFixed.Small);
   const picker = new ZColorPicker(firstDefined(inherit, fashion));
 
+  // Note that if you're using font-awesome, you have to set --fa-display
+  // to change it.
   return useCss(css`
     & {
+      --fa-display: ${display};
+      display: ${display};
+
       color: ${picker.idle.background};
       cursor: ${onClick ? "pointer" : "inherit"};
       font-size: ${IconSizeChart[_width.xl]};
@@ -75,6 +104,12 @@ export function useIconStyles(props: IZIcon) {
   `);
 }
 
+/**
+ * Loads an icon provider stylesheet into the document if a link to it does not already exist.
+ *
+ * @param provider -
+ *        The stylesheet URL.
+ */
 export function useIconProvider(provider: string) {
   const dom = document;
 

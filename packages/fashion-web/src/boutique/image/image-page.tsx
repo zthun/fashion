@@ -1,9 +1,10 @@
 import {
+  ZAvatar,
   ZBox,
+  ZCard,
   ZChoiceSelect,
   ZGrid,
   ZH3,
-  ZIconFontAwesome,
   ZImage,
   ZParagraph,
   ZStack,
@@ -16,11 +17,13 @@ import type { Property } from "csstype";
 import { useMemo, useState } from "react";
 
 import { ZFashionRouteImage } from "../../routes.mjs";
-import { ZCardDemoComponent } from "../common/card-demo-component.js";
 import { ZChoiceDropDownSize } from "../common/choice-drop-down-size.js";
 
 const Png = new ZUrlBuilder().gravatar().build();
 
+/**
+ * Demonstrates how sizing and object-fit settings affect an image.
+ */
 export function ZImagePage() {
   const [width, setWidth] = useState<ZSize>();
   const [height, setHeight] = useState<ZSize>();
@@ -34,14 +37,14 @@ export function ZImagePage() {
   );
 
   return (
-    <ZCardDemoComponent
+    <ZCard
       className="ZImagePage-root"
       TitleProps={{
         heading: ZFashionRouteImage.name,
         subHeading: ZFashionRouteImage.description,
         avatar: (
-          <ZIconFontAwesome
-            name={ZFashionRouteImage.avatar}
+          <ZAvatar
+            value={ZFashionRouteImage.avatar}
             width={ZSizeFixed.Medium}
           />
         ),
@@ -91,6 +94,6 @@ export function ZImagePage() {
           name="height"
         />
       </ZGrid>
-    </ZCardDemoComponent>
+    </ZCard>
   );
 }

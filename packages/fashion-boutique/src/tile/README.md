@@ -6,9 +6,11 @@ Display an interactive themed box for a selectable action or item.
 
 ## Exports
 
-| Export           | Description                             |
-| ---------------- | --------------------------------------- |
-| `ZTile / IZTile` | Padded box with an onActivate callback. |
+| Export                                     | Kind      | Description                                                        |
+| ------------------------------------------ | --------- | ------------------------------------------------------------------ |
+| [`ZTile`](./tile.tsx#L39)                  | Function  | Renders an interactive themed box for a selectable action or item. |
+| [`IZTile`](./tile.tsx#L19)                 | Interface | Properties for the tile component.                                 |
+| [`ZTileComponentModel`](./tile.cm.mts#L10) | Class     | Exercises pointer and keyboard activation on a tile.               |
 
 `onActivate` runs on click or keyboard activation with Enter or Space.
 

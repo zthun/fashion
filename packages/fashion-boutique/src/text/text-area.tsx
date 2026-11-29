@@ -15,6 +15,9 @@ import { useCss } from "../theme/styled.js";
 import type { IZText } from "./text.js";
 import { useText } from "./text.js";
 
+/**
+ * Props for a themed multiline text input.
+ */
 export interface IZTextArea
   extends
     IZText,

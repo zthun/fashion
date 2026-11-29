@@ -7,11 +7,13 @@ states.
 
 ## Exports
 
-| Export                                  | Description                                  |
-| --------------------------------------- | -------------------------------------------- |
-| `IZFashionState / ZFashionStateBuilder` | State color overrides and their builder.     |
-| `IZFashion / ZFashionBuilder`           | Named color scheme and its builder.          |
-| `ZColorPicker`                          | Resolves each state's colors with fallbacks. |
+| Export                                            | Kind      | Description                                                            |
+| ------------------------------------------------- | --------- | ---------------------------------------------------------------------- |
+| [`ZColorPicker`](./color-picker.mts#L13)          | Class     | Resolves each state's colors with fallbacks.                           |
+| [`ZFashionBuilder`](./fashion.mts#L42)            | Class     | Represents a builder for a complementary fashion objects.              |
+| [`ZFashionStateBuilder`](./fashion-state.mts#L54) | Class     | Represents a builder for a IZFashionState object.                      |
+| [`IZFashion`](./fashion.mts#L10)                  | Interface | Represents a set of colors that create a coordinated fashion grouping. |
+| [`IZFashionState`](./fashion-state.mts#L7)        | Interface | State object for a fashion.                                            |
 
 A state can define `foreground`, `background`, `contrast`, and `border`.
 Foreground is the main color; contrast is the color placed on top of it. An idle

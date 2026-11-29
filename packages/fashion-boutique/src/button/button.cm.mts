@@ -4,6 +4,9 @@ import { ZCircusActBuilder, ZCircusComponentModel } from "@zthun/cirque";
  * Represents the component model for a button element.
  */
 export class ZButtonComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZButton-root";
 
   /**
@@ -84,7 +87,8 @@ export class ZButtonComponentModel extends ZCircusComponentModel {
   /**
    * Clicks the button.
    *
-   * @returns A promise that resolves when the button is clicked.
+   * @returns
+   *        A promise that resolves when the button is clicked.
    */
   public click(): Promise<void> {
     const act = new ZCircusActBuilder().click().build();

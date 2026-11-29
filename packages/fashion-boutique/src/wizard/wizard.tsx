@@ -17,24 +17,66 @@ import { ZStack } from "../stack/stack.js";
 import { useFashionTheme } from "../theme/fashion.mjs";
 import { ZH4 } from "../typography/typography.js";
 
+/**
+ * Metadata that identifies and describes a wizard page.
+ */
 export interface IZWizardPage {
+  /**
+   * The display name of the page.
+   */
   name?: string;
+  /**
+   * The supporting description of the page.
+   */
   description?: string;
+  /**
+   * The page name used as the card heading.
+   */
   "data-name"?: string;
+  /**
+   * The page description used as the card subheading.
+   */
   "data-description"?: string;
+  /**
+   * Disables forward navigation while this page is active.
+   */
   "data-next-disabled": boolean;
 }
 
+/**
+ * Props for a multi-page form or workflow.
+ */
 export interface IZWizard
   extends IZComponentStyle, IZComponentName, IZComponentValue<number> {
+  /**
+   * The pages to render in order.
+   */
   children?: ReactElement<IZWizardPage> | ReactElement<IZWizardPage>[];
 
+  /**
+   * Props passed to the card that surrounds the active page.
+   */
   CardProps?: Omit<IZCard, "name" | "children" | "footer">;
+  /**
+   * Props passed to the Next button.
+   */
   NextButtonProps?: Omit<IZButton, "name">;
+  /**
+   * Props passed to the Previous button.
+   */
   PrevButtonProps?: Omit<IZButton, "name">;
+  /**
+   * Props passed to the Finish button.
+   */
   FinishButtonProps?: Omit<IZButton, "name">;
 }
 
+/**
+ * Displays one wizard page at a time with controls for navigating and finishing.
+ *
+ * @param props -
+ *        The pages, active page state, and navigation props.
+ */
 export function ZWizard(props: IZWizard) {
   const {
     className,

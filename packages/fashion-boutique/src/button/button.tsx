@@ -32,6 +32,9 @@ import {
 import { useCss } from "../theme/styled.js";
 import { ZButtonText } from "../typography/typography.js";
 
+/**
+ * Props for a themed button with a label and optional avatar.
+ */
 export interface IZButton
   extends
     IZComponentAvatar,
@@ -43,9 +46,21 @@ export interface IZButton
     IZComponentName,
     IZComponentFashion<IZFashion>,
     IZComponentWidth<ZSizeVaried, ZSizeVaried> {
+  /**
+   * Removes the visible border when enabled.
+   */
   borderless?: boolean;
+  /**
+   * Uses the outlined appearance when enabled.
+   */
   outline?: boolean;
+  /**
+   * Content to show in the button's tooltip.
+   */
   tooltip?: ReactNode;
+  /**
+   * The native button action type.
+   */
   type?: "button" | "submit" | "reset";
 }
 
@@ -57,7 +72,8 @@ const WidthChart = createSizeChartVariedCss();
  * @param props -
  *        The properties for this button.
  *
- * @returns The JSX to render this button.
+ * @returns
+ *        The JSX to render this button.
  */
 export function ZButton(props: IZButton) {
   const {

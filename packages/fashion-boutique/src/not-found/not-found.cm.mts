@@ -6,6 +6,9 @@ import { ZButtonComponentModel } from "../button/button.cm.mjs";
  * The component model for the ZNotFound component.
  */
 export class ZNotFoundComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZNotFound-root";
 
   /**

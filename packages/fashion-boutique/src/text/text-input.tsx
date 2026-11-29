@@ -35,6 +35,9 @@ export interface IZTextInput
     IZText,
     IZComponentRef<HTMLInputElement>,
     Omit<InputHTMLAttributes<HTMLInputElement>, "prefix" | "type" | "value"> {
+  /**
+   * A ref to the native input element.
+   */
   ref?: Ref<HTMLInputElement>;
   /**
    * The optional type of text.

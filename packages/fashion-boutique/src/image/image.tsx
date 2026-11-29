@@ -10,6 +10,7 @@ import {
 import { css, cssJoinDefined } from "@zthun/helpful-fn";
 import type { Property } from "csstype";
 
+import type { IZComponentDisplay } from "../component/component-display.mjs";
 import type { IZComponentHeight } from "../component/component-height.mjs";
 import type { IZComponentName } from "../component/component-name.mjs";
 import type { IZComponentSource } from "../component/component-source.mjs";
@@ -18,13 +19,20 @@ import type { IZComponentWidth } from "../component/component-width.mjs";
 import { useFashionDevice } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for rendering a responsive image.
+ */
 export interface IZImageSource
   extends
     IZComponentSource,
     IZComponentStyle,
     IZComponentWidth,
     IZComponentHeight,
+    IZComponentDisplay,
     IZComponentName {
+  /**
+   * Controls how the image fits its box. Defaults to `fill`.
+   */
   fit?: Property.ObjectFit;
 }
 
@@ -42,16 +50,26 @@ const ImageSizeChart = {
  * @param props -
  *        The properties for this component.
  *
- * @returns The jsx for this component.
+ * @returns
+ *        The jsx for this component.
  */
 export function ZImage(props: IZImageSource) {
   const device = useFashionDevice();
-  const { className, fit = "fill", src, height, width, name } = props;
+  const {
+    className,
+    display = "inline",
+    fit = "fill",
+    src,
+    height,
+    width,
+    name,
+  } = props;
   const _height = new ZDeviceValues(height, ZSizeVaried.Default);
   const _width = new ZDeviceValues(width, ZSizeVaried.Default);
 
   const _className = useCss(css`
     & {
+      display: ${display};
       object-fit: ${fit};
       width: ${ImageSizeChart[_width.xl]};
       height: ${ImageSizeChart[_height.xl]};

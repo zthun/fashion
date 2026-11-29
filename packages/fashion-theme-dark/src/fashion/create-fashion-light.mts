@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for light neutral surfaces.
+ */
 export function createFashionLight() {
   return new ZFashionBuilder()
     .name("Light")

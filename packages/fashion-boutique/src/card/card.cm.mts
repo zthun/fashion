@@ -7,6 +7,9 @@ import { ZContentTitleComponentModel } from "../content-title/content-title.cm.m
  * Represents a component model for a ZCard component.
  */
 export class ZCardComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZCard-root";
 
   /**

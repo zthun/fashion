@@ -5,10 +5,22 @@ import type { IZComponentName } from "../component/component-name.mjs";
 import type { IZComponentStyle } from "../component/component-style.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for a responsive YouTube embed.
+ */
 export interface IZYouTubeVideo extends IZComponentName, IZComponentStyle {
+  /**
+   * The YouTube video ID used in the embed URL.
+   */
   identity: string;
 }
 
+/**
+ * Embeds a YouTube video in a responsive 16:9 container.
+ *
+ * @param props -
+ *        The video ID and styling props.
+ */
 export function ZYouTubeVideo(props: IZYouTubeVideo) {
   const { identity, className, name } = props;
   const src = new ZUrlBuilder().youTube(ZYouTubeApi.Embed, identity).build();

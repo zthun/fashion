@@ -1,6 +1,7 @@
 import {
   useFashionTheme,
   useNavigate,
+  ZAvatar,
   ZBooleanSwitch,
   ZBox,
   ZBubble,
@@ -20,6 +21,9 @@ import { useState } from "react";
 
 import { ZFashionRouteBoutique, ZFashionRouteWizard } from "../../routes.mjs";
 
+/**
+ * Demonstrates moving through a sequence of wizard pages.
+ */
 export function ZWizardPage() {
   const navigate = useNavigate();
   const [understood, setUnderstood] = useState(false);
@@ -42,9 +46,8 @@ export function ZWizardPage() {
       CardProps={{
         TitleProps: {
           avatar: (
-            <ZIconFontAwesome
-              name={ZFashionRouteWizard.avatar}
-              family={ZFashionRouteWizard.family}
+            <ZAvatar
+              value={ZFashionRouteWizard.avatar}
               width={ZSizeFixed.Medium}
             />
           ),

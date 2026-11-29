@@ -6,9 +6,11 @@ Retrieve data from a data source and render the results in a grid.
 
 ## Exports
 
-| Export                   | Description                                       |
-| ------------------------ | ------------------------------------------------- |
-| `ZGridView / IZGridView` | Data-driven grid with loading and error feedback. |
+| Export                                             | Kind      | Description                                                      |
+| -------------------------------------------------- | --------- | ---------------------------------------------------------------- |
+| [`ZGridView`](./grid-view.tsx#L66)                 | Function  | Retrieves records from a data source and renders them in a grid. |
+| [`IZGridView`](./grid-view.tsx#L32)                | Interface | Props for a grid backed by a data source.                        |
+| [`ZGridViewComponentModel`](./grid-view.cm.mts#L9) | Class     | The component model for the GridView component.                  |
 
 `value` is an `IZDataRequest`; `renderItem` renders each retrieved item. Supply
 stable keys in the returned elements. `GridProps` configures the layout. The

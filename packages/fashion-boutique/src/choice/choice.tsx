@@ -12,12 +12,27 @@ import type { IZComponentRequired } from "../component/component-required.mjs";
 import type { IZComponentStyle } from "../component/component-style.mjs";
 import type { IZComponentValue } from "../component/component-value.mjs";
 
+/**
+ * A selectable option paired with a render key and a selection value.
+ */
 export interface IZChoiceOption<O = any, V = O> {
+  /**
+   * The generated key used for rendering the option.
+   */
   key: string;
+  /**
+   * The value produced by the identifier function.
+   */
   value: V;
+  /**
+   * The original object supplied as an option.
+   */
   option: O;
 }
 
+/**
+ * Shared props for selecting one or more options.
+ */
 export interface IZChoice<O = any, V = O>
   extends
     IZComponentDisabled,
@@ -27,24 +42,90 @@ export interface IZChoice<O = any, V = O>
     IZComponentRequired,
     IZComponentOrientation,
     IZComponentName {
+  /**
+   * Allows multiple selected values when enabled.
+   */
   multiple?: boolean;
+  /**
+   * Hides the clear affordance in controls that support clearing.
+   */
   indelible?: boolean;
+  /**
+   * The selectable options.
+   */
   options?: Array<O>;
 
+  /**
+   * Maps an option to its selection value. Defaults to the option itself.
+   */
   identifier?: (option: O) => V;
+  /**
+   * Converts an option to a text label. Defaults to its string representation.
+   */
   display?: (option: O) => string;
+  /**
+   * Renders an option as React content. Defaults to its text label.
+   */
   renderOption?: (option: O) => ReactNode;
 }
 
+/**
+ * The normalized options and selection operations returned by the choice hook.
+ */
 export interface IZChoiceApi<O, V> {
+  /**
+   * The normalized options in the order supplied.
+   */
   readonly choices: IZChoiceOption<O, V>[];
+  /**
+   * Looks up a normalized option by its source object, value, or generated key.
+   */
   readonly lookup: Map<O | V | string, IZChoiceOption<O, V>>;
+  /**
+   * The array of currently selected values.
+   */
   readonly value: V[];
 
+  /**
+   * Checks whether a value is selected.
+   *
+   * @param value -
+   *        The selection value to check.
+   * @returns
+   *        Whether the value is in the current selection.
+   */
   isValueSelected(value: V): boolean;
+  /**
+   * Gets the text label for an option.
+   *
+   * @param option -
+   *        The original option.
+   * @returns
+   *        The text label.
+   */
   display(option: O): string;
+  /**
+   * Gets the rendered content for an option.
+   *
+   * @param option -
+   *        The original option.
+   * @returns
+   *        The React content for the option.
+   */
   render(option: O): ReactNode;
+  /**
+   * Replaces the current selection.
+   *
+   * @param value -
+   *        The new selection values.
+   */
   setValue(value: V[]): void;
+  /**
+   * Selects or deselects a value in multiple mode, or selects a new value in single mode.
+   *
+   * @param value -
+   *        The selection value to change.
+   */
   toggleValue(value: V): void;
 }
 

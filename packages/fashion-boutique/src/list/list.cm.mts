@@ -6,6 +6,9 @@ import { ZListItemComponentModel } from "./list-item.cm.mjs";
  * Represents a component model for a list.
  */
 export class ZListComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZList-root";
 
   /**

@@ -6,14 +6,14 @@ Define responsive breakpoints and resolve values for different device sizes.
 
 ## Exports
 
-| Export            | Description                                                                             |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| `ZFashionDevice`  | Generates max-width media queries from a configurable breakpoint chart.                 |
-| `IZFashionDevice` | Contract for the break(size) method.                                                    |
-| `ZDeviceValues`   | Resolves a scalar or breakpoint-specific values into all five sizes.                    |
-| `IZDeviceValues`  | Breakpoint values with a required xl default and optional lg, md, sm, and xs overrides. |
-| `ZDeviceValue`    | Type accepting a scalar value or an IZDeviceValues object.                              |
-| `isDeviceValues`  | Checks whether a value has its own xl property.                                         |
+| Export                                     | Kind       | Description                                                                             |
+| ------------------------------------------ | ---------- | --------------------------------------------------------------------------------------- |
+| [`ZFashionDevice`](./device.mts#L22)       | Class      | Generates max-width media queries from a configurable breakpoint chart.                 |
+| [`isDeviceValues`](./device-value.mts#L42) | Function   | Checks whether a value has its own xl property.                                         |
+| [`ZDeviceValues`](./device-value.mts#L51)  | Class      | Resolves a scalar or breakpoint-specific values into all five sizes.                    |
+| [`IZFashionDevice`](./device.mts#L7)       | Interface  | Contract for the break(size) method.                                                    |
+| [`IZDeviceValues`](./device-value.mts#L6)  | Interface  | Breakpoint values with a required xl default and optional lg, md, sm, and xs overrides. |
+| [`ZDeviceValue`](./device-value.mts#L32)   | Type alias | Type accepting a scalar value or an IZDeviceValues object.                              |
 
 `ZDeviceValues` fills missing values from the next larger size: `lg` falls back
 to `xl`, `md` to `lg`, and so on. A scalar applies to every size; a nullish

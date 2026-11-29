@@ -4,6 +4,9 @@ import { ZCircusComponentModel } from "@zthun/cirque";
  * Represents the component model for an image source.
  */
 export class ZImageComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZImage-root";
 
   /**

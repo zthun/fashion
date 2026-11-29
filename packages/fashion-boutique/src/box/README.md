@@ -7,10 +7,11 @@ widths.
 
 ## Exports
 
-| Export  | Description                                                           |
-| ------- | --------------------------------------------------------------------- |
-| `ZBox`  | Configurable block container.                                         |
-| `IZBox` | Props for spacing, borders, colors, alignment, width, and DOM events. |
+| Export                                  | Kind      | Description                                                           |
+| --------------------------------------- | --------- | --------------------------------------------------------------------- |
+| [`ZBox`](./box.tsx#L98)                 | Function  | Configurable block container.                                         |
+| [`IZBox`](./box.tsx#L59)                | Interface | Props for spacing, borders, colors, alignment, width, and DOM events. |
+| [`ZBoxComponentModel`](./box.cm.mts#L6) | Class     | The component model for a box component.                              |
 
 `padding` and `margin` accept a single size or individual sides. `interactive`
 enables focus and interaction colors.

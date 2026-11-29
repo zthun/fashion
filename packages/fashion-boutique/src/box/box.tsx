@@ -53,6 +53,9 @@ const WidthChart = {
   ...createSizeChartVoidCss(),
 };
 
+/**
+ * Props for a themed content container.
+ */
 export interface IZBox
   extends
     IZComponentHierarchy,
@@ -60,14 +63,38 @@ export interface IZBox
     IZComponentWidth,
     IZComponentFashion,
     IZComponentDomEvents<HTMLElement> {
+  /**
+   * Optional border width, line style, and corner radius.
+   */
   border?: IZBorderProps;
+  /**
+   * The CSS cursor used over the box.
+   */
   cursor?: Property.Cursor;
+  /**
+   * Adds a tab stop and enables the theme's focus, hover, and active colors.
+   */
   interactive?: boolean;
+  /**
+   * The horizontal alignment of text in the box.
+   */
   justification?: ZHorizontalAnchor;
+  /**
+   * The outer spacing, which can be set for each edge.
+   */
   margin?: ZQuadrilateralLike<ZSizeMargin>;
+  /**
+   * The inner spacing, which can be set for each edge.
+   */
   padding?: ZQuadrilateralLike<ZSizeGap>;
 }
 
+/**
+ * Renders a themed container with borders, spacing, and responsive maximum widths.
+ *
+ * @param props -
+ *        The box content, appearance, and DOM event props.
+ */
 export function ZBox(props: IZBox) {
   const device = useFashionDevice();
   const tailor = useFashionTailor();

@@ -12,6 +12,9 @@ import { ZStack } from "../stack/stack.js";
 import type { IZLabel } from "./label.js";
 import { ZLabel } from "./label.js";
 
+/**
+ * Props for placing a label around content.
+ */
 export interface IZLabeled
   extends
     IZComponentName,
@@ -20,11 +23,26 @@ export interface IZLabeled
     IZComponentDomEvents<HTMLDivElement>,
     IZComponentOrientation,
     IZComponentHierarchy {
+  /**
+   * Props passed to the label.
+   */
   LabelProps?: IZLabel;
+  /**
+   * The spacing between the label and content.
+   */
   gap?: ZSizeVoid | ZSizeFixed;
+  /**
+   * The side of the content on which the label appears.
+   */
   position?: "prefix" | "suffix";
 }
 
+/**
+ * Places a label before or after content in a horizontal or vertical layout.
+ *
+ * @param props -
+ *        The content and label layout props.
+ */
 export function ZLabeled(props: IZLabeled) {
   const {
     children,

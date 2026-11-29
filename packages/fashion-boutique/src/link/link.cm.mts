@@ -4,6 +4,9 @@ import { ZCircusActBuilder, ZCircusComponentModel } from "@zthun/cirque";
  * Represents a component model for a ZLink component.
  */
 export class ZLinkComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZLink-root";
 
   /**

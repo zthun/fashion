@@ -6,10 +6,11 @@ Display content in a themed surface with an optional title and footer.
 
 ## Exports
 
-| Export   | Description                                              |
-| -------- | -------------------------------------------------------- |
-| `ZCard`  | Surface container with header, body, and footer regions. |
-| `IZCard` | Props for TitleProps, footer, dimensions, and children.  |
+| Export                                    | Kind      | Description                                              |
+| ----------------------------------------- | --------- | -------------------------------------------------------- |
+| [`ZCard`](./card.tsx#L65)                 | Function  | Surface container with header, body, and footer regions. |
+| [`IZCard`](./card.tsx#L33)                | Interface | Props for TitleProps, footer, dimensions, and children.  |
+| [`ZCardComponentModel`](./card.cm.mts#L9) | Class     | Represents a component model for a ZCard component.      |
 
 `TitleProps` configures `ZContentTitle`. Width and height can be responsive size
 values.

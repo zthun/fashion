@@ -14,10 +14,22 @@ import { useFashionTheme } from "../theme/fashion.mjs";
 import { ZParagraph } from "../typography/typography.js";
 import { ZSadFace } from "./sad-face.js";
 
+/**
+ * Props for a missing-page view with a link home.
+ */
 export interface IZNotFound {
+  /**
+   * The route opened by the home button.
+   */
   home?: string;
 }
 
+/**
+ * Renders a missing-page message and a button to return home.
+ *
+ * @param props -
+ *        The optional home destination and appearance props.
+ */
 export function ZNotFound(props: IZNotFound) {
   const { home = "/" } = props;
   const description = getHttpCodeDescription(ZHttpCodeClient.NotFound);

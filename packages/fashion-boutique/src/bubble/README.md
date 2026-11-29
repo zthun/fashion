@@ -6,10 +6,11 @@ Place content inside a circular themed container.
 
 ## Exports
 
-| Export     | Description                                                          |
-| ---------- | -------------------------------------------------------------------- |
-| `ZBubble`  | Circular container with responsive size and optional click handling. |
-| `IZBubble` | Props for width, padding, border, fashion, and children.             |
+| Export                                        | Kind      | Description                                                          |
+| --------------------------------------------- | --------- | -------------------------------------------------------------------- |
+| [`ZBubble`](./bubble.tsx#L60)                 | Function  | Circular container with responsive size and optional click handling. |
+| [`IZBubble`](./bubble.tsx#L28)                | Interface | Props for width, padding, border, fashion, and children.             |
+| [`ZBubbleComponentModel`](./bubble.cm.mts#L8) | Class     | Interacts with a bubble and reads its rendered style metadata.       |
 
 `width` uses fixed size values and can vary by device. Supply `onClick` to
 enable interaction.

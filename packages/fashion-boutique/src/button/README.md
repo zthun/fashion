@@ -6,10 +6,11 @@ Trigger an action with a themed button containing a label and optional avatar.
 
 ## Exports
 
-| Export     | Description                                                     |
-| ---------- | --------------------------------------------------------------- |
-| `ZButton`  | Button with outline, borderless, compact, and disabled options. |
-| `IZButton` | Button props including native button DOM events.                |
+| Export                                        | Kind      | Description                                                     |
+| --------------------------------------------- | --------- | --------------------------------------------------------------- |
+| [`ZButton`](./button.tsx#L78)                 | Function  | Button with outline, borderless, compact, and disabled options. |
+| [`IZButton`](./button.tsx#L38)                | Interface | Button props including native button DOM events.                |
+| [`ZButtonComponentModel`](./button.cm.mts#L6) | Class     | Represents the component model for a button element.            |
 
 Pass content through `label`. The default type is `button`; use `type="submit"`
 or `type="reset"` inside a form.

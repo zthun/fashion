@@ -18,7 +18,7 @@ yarn add @zthun/fashion-theme-dark
 ## Usage
 
 With `@zthun/fashion-boutique` installed, provide the theme through
-`ZFashionThemeContext`:
+`ZFashionThemeContext`.
 
 ```tsx
 import {
@@ -40,3 +40,10 @@ export function App() {
 ```
 
 `ZStyled` applies the theme's body background and text colors to the page.
+
+## Features
+
+| Feature                                       | Description                                                      |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| [Dark color schemes](./src/fashion/README.md) | The palettes and interaction states that make up the dark theme. |
+| [Dark theme assembly](./src/theme/README.md)  | The source factory behind the default export.                    |

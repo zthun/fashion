@@ -139,7 +139,7 @@ export class ZFashionBuilder {
   /**
    * Builds the transparent fashion.
    *
-   * @returns -
+   * @returns
    *        This object.
    */
   public transparent(): this {
@@ -151,7 +151,7 @@ export class ZFashionBuilder {
   /**
    * Builds the inherit fashion.
    *
-   * @returns -
+   * @returns
    *        This object.
    */
   public inherit(): this {

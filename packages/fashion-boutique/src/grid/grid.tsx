@@ -16,19 +16,37 @@ import type { IZComponentWidth } from "../component/component-width.mjs";
 import { useFashionDevice, useFashionTailor } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for arranging children in a responsive CSS grid.
+ */
 export interface IZGrid
   extends
     IZComponentStyle,
     IZComponentHierarchy,
     IZComponentHeight<ZSizeVaried>,
     IZComponentWidth<ZSizeVaried> {
+  /**
+   * The alignment rules for the grid.
+   */
   align?: { items?: Property.AlignItems; content?: Property.AlignContent };
+  /**
+   * The justification rules for the grid.
+   */
   justify?: {
     items?: Property.JustifyItems;
     content?: Property.JustifyContent;
   };
+  /**
+   * The spacing between cells.
+   */
   gap?: ZDeviceValue<ZSizeGap>;
+  /**
+   * The CSS column track list, optionally configured by breakpoint.
+   */
   columns?: ZDeviceValue<Property.GridTemplateColumns>;
+  /**
+   * The CSS row track list, optionally configured by breakpoint.
+   */
   rows?: Property.GridTemplateRows;
 }
 

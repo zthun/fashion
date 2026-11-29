@@ -10,6 +10,9 @@ import type { IZComponentStyle } from "../component/component-style.mjs";
 import { useFashionTailor } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for a list item with optional highlighting and interactive styling.
+ */
 export interface IZListItem
   extends
     IZComponentName,
@@ -17,11 +20,26 @@ export interface IZListItem
     IZComponentHierarchy,
     IZComponentCompact,
     IZComponentDomEvents<HTMLLIElement> {
+  /**
+   * The CSS cursor shown over the item.
+   */
   cursor?: Property.Cursor;
+  /**
+   * Enables interaction styling for the item.
+   */
   interactive?: boolean;
+  /**
+   * Applies the selected appearance to the item.
+   */
   highlight?: boolean;
 }
 
+/**
+ * Renders one item in a themed list.
+ *
+ * @param props -
+ *        The item content, appearance, and DOM events.
+ */
 export function ZListItem(props: IZListItem) {
   const tailor = useFashionTailor();
   const {

@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for tertiary accents.
+ */
 export function createFashionTertiary() {
   return new ZFashionBuilder()
     .name("Tertiary")

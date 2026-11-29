@@ -13,6 +13,9 @@ import { ZLabelComponentModel } from "../label/label.cm.mjs";
  * Represents the component model for a number component.
  */
 export class ZNumberComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZNumber-root";
 
   /**

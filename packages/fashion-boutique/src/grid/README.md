@@ -7,12 +7,16 @@ layout.
 
 ## Exports
 
-| Export                               | Description                                             |
-| ------------------------------------ | ------------------------------------------------------- |
-| `ZGrid / IZGrid`                     | Grid container with columns, rows, gaps, and alignment. |
-| `ZGridSpan / IZGridSpan`             | Positions content at grid row and column boundaries.    |
-| `ZNewspaper / IZNewspaper`           | Twelve-column layout with an inclusive column range.    |
-| `ZNewspaperColumn / ZNewspaperRange` | Types for newspaper column numbers and ranges.          |
+| Export                                    | Kind       | Description                                                                 |
+| ----------------------------------------- | ---------- | --------------------------------------------------------------------------- |
+| [`ZGrid`](./grid.tsx#L64)                 | Function   | Represents a layout that lines up items using CSS Grid.                     |
+| [`ZGridSpan`](./grid-span.tsx#L39)        | Function   | Places content across the configured CSS grid lines.                        |
+| [`ZNewspaper`](./newspaper.tsx#L43)       | Function   | Renders content within an inclusive column range in a twelve-column layout. |
+| [`IZGrid`](./grid.tsx#L22)                | Interface  | Props for arranging children in a responsive CSS grid.                      |
+| [`IZGridSpan`](./grid-span.tsx#L14)       | Interface  | Props for setting a grid item's responsive start and end lines.             |
+| [`ZNewspaperColumn`](./newspaper.tsx#L14) | Type alias | A column number in the twelve-column newspaper grid.                        |
+| [`ZNewspaperRange`](./newspaper.tsx#L18)  | Type alias | The inclusive first and last columns for the content.                       |
+| [`IZNewspaper`](./newspaper.tsx#L23)      | Interface  | Props for positioning content in a twelve-column grid.                      |
 
 `columns` and `gap` can vary by device using an object with an `xl` default and
 smaller breakpoint overrides. Newspaper ranges use column numbers from 1 to 12.

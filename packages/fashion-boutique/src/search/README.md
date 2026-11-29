@@ -6,9 +6,10 @@ Update a data request with a search string and return to its first page.
 
 ## Exports
 
-| Export               | Description                           |
-| -------------------- | ------------------------------------- |
-| `ZSearch / IZSearch` | Search input with data request state. |
+| Export                         | Kind      | Description                                                                          |
+| ------------------------------ | --------- | ------------------------------------------------------------------------------------ |
+| [`ZSearch`](./search.tsx#L23)  | Function  | Renders a search field that updates a data request and returns it to its first page. |
+| [`IZSearch`](./search.tsx#L14) | Interface | Props for editing the search text in a data request.                                 |
 
 Search changes commit through the underlying text input on blur or Enter. The
 new request preserves other settings and sets the page to 1.

@@ -8,18 +8,36 @@ import { ZSizeFixed, ZSizeVaried, ZSizeVoid } from "@zthun/fashion-tailor";
 import { identity, startCase } from "lodash-es";
 import type { ReactNode } from "react";
 
+/**
+ * Fixed size presets available as dropdown options.
+ */
 export const ZFixedSizes = Object.values(ZSizeFixed);
+/**
+ * Content-dependent size presets available as dropdown options.
+ */
 export const ZVariedSizes = Object.values(ZSizeVaried);
+/**
+ * No-size presets available as dropdown options.
+ */
 export const ZVoidSizes = Object.values(ZSizeVoid);
 
+/**
+ * Props for choosing a size preset in a demo.
+ */
 export interface IZChoiceDropDownSize<TSize>
   extends IZComponentValue<TSize>, IZComponentName {
+  /**
+   * The label shown with the dropdown.
+   */
   label: ReactNode;
+  /**
+   * The size presets offered in the dropdown.
+   */
   sizes: TSize[];
 }
 
 /**
- * A drop down that allows the user to select a fashion from the theme.
+ * Renders a dropdown for selecting a size preset.
  *
  * @param props -
  *        The properties for this component.

@@ -6,14 +6,14 @@ Map fixed size presets to numeric scales and CSS dimensions.
 
 ## Exports
 
-| Export                           | Description                                                                                    |
-| -------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ZSizeFixed`                     | Enum with ExtraSmall = "xs", Small = "sm", Medium = "md", Large = "lg", and ExtraLarge = "xl". |
-| `ZSizeChartFixed`                | Record mapping each fixed size to a value.                                                     |
-| `createSizeChartFixedArithmetic` | Adds an increment at each size, starting at xs.                                                |
-| `createSizeChartFixedGeometric`  | Multiplies by a ratio at each size, starting at xs.                                            |
-| `createSizeChartFixedFibonacci`  | Uses the sum of the previous two values for each successive size.                              |
-| `createSizeChartFixedCss`        | Appends rem, px, or em units to a numeric chart.                                               |
+| Export                                                                    | Kind       | Description                                                                                    |
+| ------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------- |
+| [`createSizeChartFixedArithmetic`](./size-chart-fixed-arithmetic.mts#L18) | Function   | Adds an increment at each size, starting at xs.                                                |
+| [`createSizeChartFixedCss`](./size-chart-fixed-css.mts#L15)               | Function   | Appends rem, px, or em units to a numeric chart.                                               |
+| [`createSizeChartFixedFibonacci`](./size-chart-fixed-fibonacci.mts#L17)   | Function   | Uses the sum of the previous two values for each successive size.                              |
+| [`createSizeChartFixedGeometric`](./size-chart-fixed-geometric.mts#L15)   | Function   | Multiplies by a ratio at each size, starting at xs.                                            |
+| [`ZSizeFixed`](./size-fixed.mts#L11)                                      | Enum       | Enum with ExtraSmall = "xs", Small = "sm", Medium = "md", Large = "lg", and ExtraLarge = "xl". |
+| [`ZSizeChartFixed`](./size-fixed.mts#L37)                                 | Type alias | Record mapping each fixed size to a value.                                                     |
 
 Arithmetic charts take `(increment, xs)`; geometric charts take `(ratio, xs)`.
 Fibonacci charts take `(xs, sm)`, defaulting to `1` and `2`. Each function

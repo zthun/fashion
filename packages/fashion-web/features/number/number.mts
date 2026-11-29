@@ -2,10 +2,7 @@ import { Given, Then, When } from "@cucumber/cucumber";
 import assert from "assert";
 
 import { ZNumberPageComponentModel } from "../../src/boutique/number/number-page.cm.mjs";
-import {
-  ZFashionRouteBoutique,
-  ZFashionRouteNumber,
-} from "../../src/routes.mjs";
+import { ZFashionRouteNumber } from "../../src/routes.mjs";
 import type { ZFashionWorld } from "../fashion-world.mjs";
 
 type NumberDemoTarget = "spinner";
@@ -27,7 +24,7 @@ Given(
 When(
   "I navigate to the number demo page",
   async function (this: ZFashionWorld<ZNumberPageComponentModel>) {
-    await this.open(ZFashionRouteBoutique, ZFashionRouteNumber);
+    await this.open(ZFashionRouteNumber);
     this.parameters.page = await this.create(ZNumberPageComponentModel);
   },
 );

@@ -2,10 +2,7 @@ import { Then, When } from "@cucumber/cucumber";
 import assert from "assert";
 
 import { ZChoicePageComponentModel } from "../../src/boutique/choice/choice-page.cm.mjs";
-import {
-  ZFashionRouteBoutique,
-  ZFashionRouteChoice,
-} from "../../src/routes.mjs";
+import { ZFashionRouteChoice } from "../../src/routes.mjs";
 import type { ZFashionWorld } from "../fashion-world.mjs";
 
 type ChoiceDemo = "dropdown" | "toggle";
@@ -14,7 +11,7 @@ type OptionCheckbox = "multiple" | "disabled" | "indelible" | "required";
 When(
   "I navigate to the choice demo page",
   async function (this: ZFashionWorld<ZChoicePageComponentModel>) {
-    await this.open(ZFashionRouteBoutique, ZFashionRouteChoice);
+    await this.open(ZFashionRouteChoice);
     this.parameters.page = await this.create(ZChoicePageComponentModel);
   },
 );

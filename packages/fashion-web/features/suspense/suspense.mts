@@ -2,16 +2,13 @@ import { Given, Then, When } from "@cucumber/cucumber";
 import assert from "assert";
 
 import { ZSuspensePageComponentModel } from "../../src/boutique/suspense/suspense-page.cm.mjs";
-import {
-  ZFashionRouteBoutique,
-  ZFashionRouteSuspense,
-} from "../../src/routes.mjs";
+import { ZFashionRouteSuspense } from "../../src/routes.mjs";
 import type { ZFashionWorld } from "../fashion-world.mjs";
 
 Given(
   "I navigate to the suspense demo page",
   async function (this: ZFashionWorld<ZSuspensePageComponentModel>) {
-    await this.open(ZFashionRouteBoutique, ZFashionRouteSuspense);
+    await this.open(ZFashionRouteSuspense);
     this.parameters.page = await this.create(ZSuspensePageComponentModel);
   },
 );
