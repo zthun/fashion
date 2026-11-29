@@ -3,16 +3,13 @@ import type { ZSideAnchor } from "@zthun/helpful-fn";
 import assert from "assert";
 
 import { ZDrawerPageComponentModel } from "../../src/boutique/drawer/drawer-page.cm.mjs";
-import {
-  ZFashionRouteBoutique,
-  ZFashionRouteDrawer,
-} from "../../src/routes.mjs";
+import { ZFashionRouteDrawer } from "../../src/routes.mjs";
 import type { ZFashionWorld } from "../fashion-world.mjs";
 
 When(
   "I navigate to the drawer demo page",
   async function (this: ZFashionWorld<ZDrawerPageComponentModel>) {
-    await this.open(ZFashionRouteBoutique, ZFashionRouteDrawer);
+    await this.open(ZFashionRouteDrawer);
     this.parameters.page = await this.create(ZDrawerPageComponentModel);
   },
 );

@@ -2,7 +2,7 @@ import { Given, Then, When } from "@cucumber/cucumber";
 import assert from "assert";
 
 import { ZTextPageComponentModel } from "../../src/boutique/text/text-page.cm.mjs";
-import { ZFashionRouteBoutique, ZFashionRouteText } from "../../src/routes.mjs";
+import { ZFashionRouteText } from "../../src/routes.mjs";
 import type { ZFashionWorld } from "../fashion-world.mjs";
 
 type FieldName = "text" | "password" | "area";
@@ -18,7 +18,7 @@ const LOREM3 =
 Given(
   "I navigate to the text demo page",
   async function (this: ZFashionWorld<ZTextPageComponentModel>) {
-    await this.open(ZFashionRouteBoutique, ZFashionRouteText);
+    await this.open(ZFashionRouteText);
     this.parameters.page = await this.create(ZTextPageComponentModel);
   },
 );

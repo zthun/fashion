@@ -2,16 +2,13 @@ import { Then, When } from "@cucumber/cucumber";
 import assert from "assert";
 
 import { ZTypographyPageComponentModel } from "../../src/boutique/typography/typography-page.cm.mjs";
-import {
-  ZFashionRouteBoutique,
-  ZFashionRouteTypography,
-} from "../../src/routes.mjs";
+import { ZFashionRouteTypography } from "../../src/routes.mjs";
 import type { ZFashionWorld } from "../fashion-world.mjs";
 
 When(
   "I navigate to the typography demo page",
   async function (this: ZFashionWorld<ZTypographyPageComponentModel>) {
-    await this.open(ZFashionRouteBoutique, ZFashionRouteTypography);
+    await this.open(ZFashionRouteTypography);
     this.parameters.page = await this.create(ZTypographyPageComponentModel);
   },
 );
