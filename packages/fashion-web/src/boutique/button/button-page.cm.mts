@@ -9,6 +9,9 @@ import {
  * Represents the component model for the button demo page.
  */
 export class ZButtonPageComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZButtonPage-root";
 
   /**

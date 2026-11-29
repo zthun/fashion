@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for raised areas of the page.
+ */
 export function createFashionSurface() {
   return new ZFashionBuilder()
     .name("Surface")

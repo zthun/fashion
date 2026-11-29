@@ -21,7 +21,8 @@ import { ZFashionRouteChoice } from "../../routes.mjs";
 /**
  * Represents the tutorial for how to get started.
  *
- * @returns The JSX to render the alerts demo page.
+ * @returns
+ *        The JSX to render the alerts demo page.
  */
 export function ZChoicePage() {
   const allBrands = useMemo(() => ZBrandKnown.all(), []);

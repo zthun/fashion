@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for informational messages.
+ */
 export function createFashionInfo() {
   return new ZFashionBuilder()
     .name("Info")

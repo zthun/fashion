@@ -20,6 +20,9 @@ import { useMemo, useState } from "react";
 
 import { ZFashionRouteForm } from "../../routes.mjs";
 
+/**
+ * Demonstrates editing and resetting a metadata-driven form.
+ */
 export function ZFormPage() {
   const { primary } = useFashionTheme();
   const [value, setValue] = useState<IZBrand>(ZBrandKnown.apple());

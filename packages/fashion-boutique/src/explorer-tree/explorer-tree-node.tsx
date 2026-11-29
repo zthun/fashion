@@ -18,27 +18,18 @@ import { useCss } from "../theme/styled.js";
 import { ZSubtitle } from "../typography/typography.js";
 
 /**
- * Leaf node properties.
- *
- * This is only for semantics to make it obvious what applies to
- * a leaf node and what applies to branches.
+ * Props that apply to leaf nodes in an Explorer tree.
  */
 export interface IZExplorerLeafNode {
   /**
-   * Whether the node is highlighted or transparent.
-   *
-   * This only applies to leaves.  This has no effect
-   * on a branch and a branch will highlight if any of it's
-   * children (recursively) are highlighted and either the
-   * parent explorer is collapsed, or the branch is collapsed.
+   * Highlights a leaf node. A branch derives its highlight from its
+   * descendants when the sidebar or branch is collapsed.
    */
   highlight?: boolean;
 
   /**
-   * Occurs when the node is activated, either it is clicked
-   * or the space bar or enter key is pressed while focused.
-   *
-   * Only leaf nodes can be activated.  
+   * Called when an interactive leaf receives a click or the focused leaf
+   * receives Enter or Space.
    */
   onActivate?: (
     e: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>,
@@ -46,23 +37,16 @@ export interface IZExplorerLeafNode {
 }
 
 /**
- * Branch node properties.
- *
- * This is only for semantics to make it obvious what applies
- * to a leaf node and what applies to branches.
+ * Props that control the expansion of branches in an Explorer tree.
  */
 export interface IZExplorerBranchNode {
   /**
-   * A flag that determines if the node is expanded or collapsed.
-   *
-   * This has no effect on leaf nodes.
+   * Controls the branch's expansion. An uncontrolled branch starts expanded.
    */
   expanded?: boolean;
 
   /**
-   * Occurs when expansion changes.
-   *
-   * This has no effect on leaf nodes.
+   * Called when the branch requests a change in expansion.
    */
   onExpandedChange?: (expanded: boolean) => void;
 }
@@ -80,11 +64,7 @@ export interface IZExplorerTreeNode
     IZExplorerLeafNode,
     IZExplorerBranchNode {
   /**
-   * Sets the node to be non-interactive.
-   *
-   * Non-interactive nodes do not have any pointer-events
-   * and do not activate.  They also do not get the tab
-   * focus.
+   * Removes the node from pointer interaction and keyboard tab order.
    */
   nonInteractive?: boolean;
 }
@@ -92,9 +72,13 @@ export interface IZExplorerTreeNode
 const createDummyElement = () => document.createElement("div");
 
 /**
- * A tree node in an explorer.
+ * Renders a leaf or branch in an Explorer sidebar.
  *
- * This is just a standard tree node that is "Explorer" aware.
+ * A node with children acts as a branch. Activating a branch while the
+ * sidebar is collapsed opens the sidebar and expands the branch.
+ *
+ * @param props -
+ *        The node content, appearance, and interaction settings.
  */
 export function ZExplorerTreeNode({
   highlight,

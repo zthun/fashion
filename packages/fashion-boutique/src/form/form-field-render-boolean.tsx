@@ -7,7 +7,13 @@ import { ZBooleanSwitch } from "../index.mjs";
 import type { IZFormFieldRender } from "./form-field-render.mjs";
 import type { IZFormState } from "./form-state.mjs";
 
+/**
+ * Renders a checkbox for boolean field metadata.
+ */
 export class ZFormFieldRenderBoolean implements IZFormFieldRender {
+  /**
+   * {@inheritDoc IZFormFieldRender.render}
+   */
   public render(state: IZFormState, meta: IZMetadata): ReactNode {
     const { current, setCurrent } = state;
     const path = firstDefined("", meta.path);

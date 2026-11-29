@@ -14,21 +14,45 @@ import { ZStack } from "../stack/stack.js";
 import { useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for rendering and navigating a collection one item at a time.
+ */
 export interface IZCarousel
   extends
     IZComponentStyle,
     IZComponentName,
     IZComponentValue<number>,
     IZComponentOrientation {
+  /**
+   * The number of items in the carousel.
+   */
   count: number;
 
+  /**
+   * Renders the item at the supplied zero-based index.
+   */
   renderAtIndex: (index: number) => ReactNode;
+  /**
+   * Renders the empty state when there are no items.
+   */
   renderEmpty?: () => ReactNode;
 
+  /**
+   * Overrides for the forward navigation button.
+   */
   ForwardProps?: Omit<IZButton, "name" | "disabled" | "onClick">;
+  /**
+   * Overrides for the reverse navigation button.
+   */
   ReverseProps?: Omit<IZButton, "name" | "disabled" | "onClick">;
 }
 
+/**
+ * Renders the active item and controls for moving through the carousel.
+ *
+ * @param props -
+ *        The item count, render callbacks, and navigation settings.
+ */
 export function ZCarousel(props: IZCarousel) {
   const _renderEmpty = () => null;
 

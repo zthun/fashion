@@ -29,11 +29,26 @@ import { useCss } from "../theme/styled.js";
 import type { IZDialog } from "./use-dialog.js";
 import { useDialog } from "./use-dialog.js";
 
+/**
+ * Props for positioning a popup relative to an anchor.
+ */
 export interface IZPopup
   extends IZDialog, IZComponentHeight<ZSizeFixed | ZSizeVaried> {
+  /**
+   * The element to which the popup attaches.
+   */
   attach?: Element | null;
+  /**
+   * The point on the anchor used for alignment.
+   */
   attachOrigin?: [ZVerticalAnchor, ZHorizontalAnchor];
+  /**
+   * The point on the popup aligned with the anchor.
+   */
   popupOrigin?: [ZVerticalAnchor, ZHorizontalAnchor];
+  /**
+   * The optional container whose scroll position affects popup placement.
+   */
   scrollContainer?: Element;
 }
 
@@ -42,6 +57,12 @@ const HeightChart = {
   ...createSizeChartVariedCss(),
 };
 
+/**
+ * Renders a dialog positioned relative to an anchor element.
+ *
+ * @param props -
+ *        The popup content, positioning, and dialog state props.
+ */
 export function ZPopup(props: IZPopup) {
   const {
     className,

@@ -7,10 +7,22 @@ import { ZFormFieldRenderNothing } from "./form-field-render-nothing.js";
 import { ZFormFieldRenderText } from "./form-field-render-text.js";
 import { useFormState } from "./form-state.mjs";
 
+/**
+ * Props for a metadata-driven form field.
+ */
 export interface IZFormField {
+  /**
+   * Describes the value to edit and the control to render for it.
+   */
   metadata: IZMetadata;
 }
 
+/**
+ * Selects a control for the field metadata and binds it to the form draft.
+ *
+ * @param props -
+ *        The metadata describing the field.
+ */
 export function ZFormField(props: IZFormField) {
   const { metadata } = props;
   const { id } = metadata;

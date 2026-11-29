@@ -21,6 +21,9 @@ import { useState } from "react";
 
 import { ZFashionRouteBoutique, ZFashionRouteWizard } from "../../routes.mjs";
 
+/**
+ * Demonstrates moving through a sequence of wizard pages.
+ */
 export function ZWizardPage() {
   const navigate = useNavigate();
   const [understood, setUnderstood] = useState(false);

@@ -4,6 +4,9 @@ import { ZCircusComponentModel } from "@zthun/cirque";
  * Gets the component model for the text color component.
  */
 export class ZTypographyComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZTypography-root";
 
   /**

@@ -24,6 +24,9 @@ import type { IZComponentWidth } from "../component/component-width.mjs";
 import { useFashionDevice, useFashionTailor } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for arranging children using Flexbox.
+ */
 export interface IZStack
   extends
     IZComponentHierarchy,
@@ -34,18 +37,39 @@ export interface IZStack
     IZComponentWidth<ZSizeVaried>,
     IZComponentHeight<ZSizeVaried>,
     IZComponentTabIndex {
+  /**
+   * The Flexbox alignment rules.
+   */
   align?: {
     items?: Property.AlignItems;
     content?: Property.AlignContent;
   };
+  /**
+   * The spacing between items.
+   */
   gap?: ZSizeFixed | ZSizeVoid;
+  /**
+   * The Flexbox justification rules.
+   */
   justify?: { content?: Property.JustifyContent };
+  /**
+   * Uses an inline flex container when enabled.
+   */
   inline?: boolean;
+  /**
+   * Controls whether items can wrap onto additional lines.
+   */
   wrap?: Property.FlexWrap;
 }
 
 const DimensionChart = createSizeChartVariedCss();
 
+/**
+ * Arranges children in a row or column using Flexbox.
+ *
+ * @param props -
+ *        The children and Flexbox layout settings.
+ */
 export function ZStack(props: IZStack) {
   const {
     className,

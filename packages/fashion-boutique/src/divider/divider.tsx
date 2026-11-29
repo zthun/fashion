@@ -5,8 +5,17 @@ import type { IZComponentStyle } from "../component/component-style.mjs";
 import { useFashionTailor } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for a horizontal divider with optional compact spacing.
+ */
 export interface IZDivider extends IZComponentStyle, IZComponentCompact {}
 
+/**
+ * Renders a horizontal rule with spacing from the active tailor.
+ *
+ * @param props -
+ *        The optional CSS class and compact spacing flag.
+ */
 export function ZDivider(props: IZDivider) {
   const tailor = useFashionTailor();
   const { className, compact } = props;

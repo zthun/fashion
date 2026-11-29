@@ -17,6 +17,9 @@ import { ZStack } from "../stack/stack.js";
 import { useFashionTailor, useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for a compact themed label with optional adornments.
+ */
 export interface IZChip
   extends
     IZComponentFashion,
@@ -24,6 +27,9 @@ export interface IZChip
     IZComponentAdornment,
     IZComponentStyle {}
 
+/**
+ * Renders a chip with a body and optional prefix and suffix.
+ */
 export function ZChip(props: IZChip) {
   const tailor = useFashionTailor();
   const { component } = useFashionTheme();

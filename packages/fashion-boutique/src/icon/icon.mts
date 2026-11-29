@@ -17,6 +17,9 @@ import type { IZComponentWidth } from "../component/component-width.mjs";
 import { useFashionDevice, useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Shared props for themed icons.
+ */
 export interface IZIcon
   extends
     IZComponentName,
@@ -24,7 +27,13 @@ export interface IZIcon
     IZComponentDisplay,
     IZComponentWidth<ZSizeFixed>,
     IZComponentFashion {
+  /**
+   * Called when an interactive icon is activated by pointer or keyboard.
+   */
   onClick?: (event: MouseEvent | KeyboardEvent) => void;
+  /**
+   * Content to show in the icon's tooltip.
+   */
   tooltip?: ReactNode;
 }
 
@@ -33,6 +42,14 @@ const IconSizeChart = createSizeChartFixedCss(
   "rem",
 );
 
+/**
+ * Builds the shared responsive styles for an icon.
+ *
+ * @param props -
+ *        The props that control display, size, colors, and interactivity.
+ * @returns
+ *        The generated CSS class name.
+ */
 export function useIconStyles(props: IZIcon) {
   const { inherit } = useFashionTheme();
   const device = useFashionDevice();
@@ -87,6 +104,12 @@ export function useIconStyles(props: IZIcon) {
   `);
 }
 
+/**
+ * Loads an icon provider stylesheet into the document if a link to it does not already exist.
+ *
+ * @param provider -
+ *        The stylesheet URL.
+ */
 export function useIconProvider(provider: string) {
   const dom = document;
 

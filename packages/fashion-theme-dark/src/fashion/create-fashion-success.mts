@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for successful outcomes.
+ */
 export function createFashionSuccess() {
   return new ZFashionBuilder()
     .name("Success")

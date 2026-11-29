@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for warning messages.
+ */
 export function createFashionWarning() {
   return new ZFashionBuilder()
     .name("Warning")

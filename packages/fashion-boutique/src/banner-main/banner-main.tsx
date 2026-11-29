@@ -8,7 +8,13 @@ import { ZContentTitle } from "../content-title/content-title.js";
 import { useFashionTheme } from "../theme/fashion.mjs";
 import { ZStyled } from "../theme/styled.js";
 
+/**
+ * Props for a page shell with a banner and a main content region.
+ */
 export interface IZBannerMain extends IZComponentHierarchy {
+  /**
+   * Props passed to the banner's content title.
+   */
   TitleProps?: IZContentTitle;
 }
 

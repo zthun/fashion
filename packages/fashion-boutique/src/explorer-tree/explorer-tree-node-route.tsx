@@ -15,15 +15,20 @@ import { ZExplorerTreeNode } from "./explorer-tree-node.js";
  */
 export interface IZExplorerTreeNodeRoute
   extends Required<IZComponentValueReadonly<IZRoute>>, IZComponentStyle {
+  /**
+   * Controls how the current pathname is compared with the route path. Defaults to prefix matching.
+   */
   matchStrategy?: ZRouteMatchStrategy;
 }
 
 /**
- * A basic explorer tree node that renders the
- * representation of an {@link IZRoute} object.
+ * Renders a navigation leaf from an {@link IZRoute} descriptor.
  *
- * A route node represents a leaf node in an explorer tree.
- * No children are allowed.
+ * The leaf uses the route's avatar and name, highlights when the current
+ * pathname matches, and navigates to the route on activation.
+ *
+ * @param props -
+ *        The route descriptor, match strategy, and optional CSS class.
  */
 export function ZExplorerTreeNodeRoute({
   className,

@@ -20,6 +20,9 @@ import { ZChoiceDropDownFashion } from "../common/choice-drop-down-fashion.js";
 import { ZChoiceDropDownSize } from "../common/choice-drop-down-size.js";
 import { useFashionState } from "../common/use-fashion-state.mjs";
 
+/**
+ * Demonstrates bubble styling and click handling.
+ */
 export function ZBubblePage() {
   const [borderSize, setBorderSize] = useState<ZSizeFixed | undefined>(
     undefined,

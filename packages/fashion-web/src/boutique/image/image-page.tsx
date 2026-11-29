@@ -21,6 +21,9 @@ import { ZChoiceDropDownSize } from "../common/choice-drop-down-size.js";
 
 const Png = new ZUrlBuilder().gravatar().build();
 
+/**
+ * Demonstrates how sizing and object-fit settings affect an image.
+ */
 export function ZImagePage() {
   const [width, setWidth] = useState<ZSize>();
   const [height, setHeight] = useState<ZSize>();

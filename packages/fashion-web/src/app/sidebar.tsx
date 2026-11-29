@@ -15,6 +15,9 @@ import {
   ZFashionRouteTheme,
 } from "../routes.mjs";
 
+/**
+ * Renders the demo sidebar with links to the theme and component examples.
+ */
 export function ZFashionSidebar() {
   return (
     <ZStack height={ZSizeVaried.Full}>

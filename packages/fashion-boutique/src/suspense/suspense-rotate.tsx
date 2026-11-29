@@ -7,7 +7,13 @@ import { useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 import type { IZSuspense } from "./suspense.mjs";
 
+/**
+ * Props for a rotating indicator that shows ongoing work.
+ */
 export interface IZSuspenseRotate extends IZSuspense {
+  /**
+   * The responsive width preset for the indicator.
+   */
   width?: ZDeviceValue<ZSizeFixed>;
 }
 
@@ -17,7 +23,8 @@ export interface IZSuspenseRotate extends IZSuspense {
  * @param props -
  *        The properties for the component.
  *
- * @returns The jsx for the suspense.
+ * @returns
+ *        The jsx for the suspense.
  */
 export function ZSuspenseRotate(props: IZSuspenseRotate) {
   const { className, disabled, name, width, fashion } = props;

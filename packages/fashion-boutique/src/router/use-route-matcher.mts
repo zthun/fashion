@@ -21,24 +21,21 @@ export enum ZRouteMatchStrategy {
  */
 export interface IZRouteMatchOptions {
   /**
-   * The current match strategy.
+   * The comparison strategy. Defaults to `ZRouteMatchStrategy.StartsWith`.
    */
   strategy?: ZRouteMatchStrategy;
 }
 
 /**
- * Returns a method that returns if the current route matches any of the  given pathnames.
+ * Matches the router pathname against a list of paths.
  *
- * The match strategy determines the equivalence check.  The returned method is O(n) where
- * n is the number of routes to match against.  If you know a static list of routes, use
- * useRouteMatch instead which caches the results across renders until the pathname changes.
- * If you only have 1 or 2 routes to check, you can just call this method directly without
- * any real hit to performance.
+ * Matching ignores case and empty segments created by leading, trailing, or
+ * repeated slashes. Prefix matching compares the normalized strings directly.
  *
  * @returns
- *         A stable function which takes two arguments, a path and a
- *         {@link ZRouteMatchStrategy} value and returns whether the current
- *         location pathname matches the given path.  
+ *        A function that takes a list of paths and optional match options.
+ *        The function defaults to prefix matching and keeps its identity until
+ *        the pathname changes.
  */
 export function useRouteMatcher() {
   const { pathname } = useLocation();

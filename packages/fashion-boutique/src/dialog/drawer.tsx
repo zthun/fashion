@@ -15,10 +15,22 @@ import { useCss, useKeyframes } from "../theme/styled.js";
 import type { IZDialog } from "./use-dialog.js";
 import { useDialog } from "./use-dialog.js";
 
+/**
+ * Props for a dialog aligned to an edge of the viewport.
+ */
 export interface IZDrawer extends IZDialog {
+  /**
+   * The viewport edge from which the drawer opens.
+   */
   anchor?: ZSideAnchor;
 }
 
+/**
+ * Renders a dialog as an edge-aligned drawer.
+ *
+ * @param props -
+ *        The drawer content, edge, and dialog state props.
+ */
 export function ZDrawer(props: IZDrawer) {
   const {
     anchor,

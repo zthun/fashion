@@ -4,6 +4,9 @@ import { ZCircusComponentModel } from "@zthun/cirque";
  * Represents a component model for suspense.
  */
 export class ZSuspenseComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZSuspense-root";
 
   /**
@@ -32,7 +35,7 @@ export class ZSuspenseComponentModel extends ZCircusComponentModel {
    * Gets the current fashion theme.
    *
    * @returns
-   *      The name of the fashion theme.
+   *        The name of the fashion theme.
    */
   public fashion(): Promise<string> {
     return this.driver.attribute("data-fashion", "Inherit");

@@ -5,8 +5,14 @@ import { ZFashionBuilder } from "@zthun/fashion-theme";
 import { cssJoinDefined, ZOrientation } from "@zthun/helpful-fn";
 import { useMemo } from "react";
 
+/**
+ * Props for an interactive color scheme sample.
+ */
 export interface IZFashionColors extends Required<IZComponentFashion> {}
 
+/**
+ * Displays a named color scheme in an interactive swatch.
+ */
 export function ZFashionColors(props: IZFashionColors) {
   const { fashion } = props;
   const boxFashion = useMemo(

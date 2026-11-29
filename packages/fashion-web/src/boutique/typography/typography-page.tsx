@@ -23,7 +23,8 @@ import { useFashionState } from "../common/use-fashion-state.mjs";
 /**
  * Represents a demo for typography.
  *
- * @returns The JSX to render the typography demo page.
+ * @returns
+ *        The JSX to render the typography demo page.
  */
 export function ZTypographyPage() {
   const [fashion, fashionName, setFashion] = useFashionState();

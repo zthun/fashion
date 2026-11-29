@@ -24,7 +24,8 @@ import { ZFashionRouteCarousel } from "../../routes.mjs";
 /**
  * Represents a demo for carousels.
  *
- * @returns The JSX to render the alerts demo page.
+ * @returns
+ *        The JSX to render the alerts demo page.
  */
 export function ZCarouselPage() {
   const _brands = useMemo(() => ZBrandKnown.all(), []);

@@ -23,6 +23,9 @@ import { ZSuspenseProgress } from "../suspense/suspense-progress.js";
 import { useFashionTheme } from "../theme/fashion.mjs";
 import { ZCaption } from "../typography/typography.js";
 
+/**
+ * Props for paging a data request against a source.
+ */
 export interface IZPagination
   extends
     IZComponentDataSource,
@@ -41,7 +44,13 @@ export interface IZPagination
   infinity?: string;
 }
 
+/**
+ * Page size options of 25, 50, 100, and 200 items.
+ */
 export const ZPaginationSizesMultiplesOfFive = [25, 50, 100, 200];
+/**
+ * Page size options of 24, 48, 96, and 192 items.
+ */
 export const ZPaginationSizesMultiplesOfTwelve = [24, 48, 96, 192];
 
 // Since the grid view is my most common usage of this,
@@ -50,6 +59,12 @@ const DefaultSizes = ZPaginationSizesMultiplesOfTwelve;
 const DefaultRequest = new ZDataRequestBuilder().size(24).build();
 const EmptySource = new ZDataSourceStatic([]);
 
+/**
+ * Displays the result count and controls for changing page or page size.
+ *
+ * @param props -
+ *        The source, request, and available page sizes.
+ */
 export function ZPagination(props: IZPagination) {
   const {
     className,

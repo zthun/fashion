@@ -14,7 +14,8 @@ import { ZChartPageProgress } from "./chart-page-progress.js";
 /**
  * Represents a demo for charts.
  *
- * @returns The JSX to render the page.
+ * @returns
+ *        The JSX to render the page.
  */
 export function ZChartPage() {
   return (

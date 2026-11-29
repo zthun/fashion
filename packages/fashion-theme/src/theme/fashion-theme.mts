@@ -104,12 +104,18 @@ export enum ZFashionIntrinsic {
   Transparent = "transparent",
 }
 
+/**
+ * The name of a color scheme in a Fashion theme.
+ */
 export type ZFashionName =
   | ZFashionPriority
   | ZFashionSeverity
   | ZFashionArea
   | ZFashionContrast
   | ZFashionIntrinsic;
+/**
+ * The color schemes keyed by their names in a Fashion theme.
+ */
 export type ZFashionRecord = Record<ZFashionName, IZFashion>;
 
 /**

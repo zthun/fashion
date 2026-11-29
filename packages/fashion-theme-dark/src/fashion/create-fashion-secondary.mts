@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for secondary actions.
+ */
 export function createFashionSecondary() {
   return new ZFashionBuilder()
     .name("Secondary")

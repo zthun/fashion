@@ -25,7 +25,7 @@ import { useFashionState } from "../common/use-fashion-state.mjs";
  * Represents a demo for lists.
  *
  * @returns
- *    The JSX to render the list demo page.
+ *        The JSX to render the list demo page.
  */
 export function ZModalPage() {
   const [open, setOpen] = useState(false);

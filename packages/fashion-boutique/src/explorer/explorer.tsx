@@ -21,13 +21,31 @@ import {
 import { useCss } from "../theme/styled.js";
 import { ZExplorerContext } from "./use-explorer.mjs";
 
+/**
+ * Props for an application layout with a collapsible sidebar.
+ */
 export interface IZExplorer extends IZComponentHierarchy {
+  /**
+   * The controlled expansion state. An uncontrolled sidebar starts collapsed.
+   */
   expanded?: boolean;
+  /**
+   * Content to place in the sidebar.
+   */
   sidebar?: ReactNode;
 
+  /**
+   * Called when the sidebar requests a change in expansion.
+   */
   onExpandedChange?: (value: boolean) => void;
 }
 
+/**
+ * Renders a collapsible sidebar alongside the main content. On smaller screens the expanded sidebar overlays the content.
+ *
+ * @param props -
+ *        The sidebar content, main content, and expansion control props.
+ */
 export function ZExplorer({
   children,
   expanded,

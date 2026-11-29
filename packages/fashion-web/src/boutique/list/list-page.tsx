@@ -23,7 +23,7 @@ import { ZFashionRouteList } from "../../routes.mjs";
  * Represents a demo for lists.
  *
  * @returns
- *    The JSX to render the list demo page.
+ *        The JSX to render the list demo page.
  */
 export function ZListPage() {
   const { body } = useFashionTheme();

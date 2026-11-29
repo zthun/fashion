@@ -4,6 +4,9 @@ import { ZCircusActBuilder, ZCircusComponentModel } from "@zthun/cirque";
  * The component model for a box component.
  */
 export class ZBoxComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZBox-root";
 
   /**

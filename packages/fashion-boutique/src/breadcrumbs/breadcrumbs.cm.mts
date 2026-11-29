@@ -6,6 +6,9 @@ import { ZLinkComponentModel } from "../link/link.cm.mjs";
  * Represents a component model a ZBreadcrumbs component.
  */
 export class ZBreadcrumbsComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZBreadcrumbs-root";
 
   /**

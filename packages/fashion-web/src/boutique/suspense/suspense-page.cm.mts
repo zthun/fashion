@@ -9,6 +9,9 @@ import {
  * Represents the component model for the suspense page.
  */
 export class ZSuspensePageComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZSuspensePage-root";
 
   /**

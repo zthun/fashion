@@ -8,6 +8,9 @@ import {
  * Represents the component model for the choice page demo.
  */
 export class ZChoicePageComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZChoicePage-root";
 
   /**
@@ -46,7 +49,7 @@ export class ZChoicePageComponentModel extends ZCircusComponentModel {
    * Gets the option to disable the drop downs.
    *
    * @returns
-   *      The boolean option to disable the drop downs.
+   *        The boolean option to disable the drop downs.
    */
   public disabled(): Promise<ZBooleanComponentModel> {
     return ZCircusBy.first(this.driver, ZBooleanComponentModel, "disabled");
@@ -56,7 +59,7 @@ export class ZChoicePageComponentModel extends ZCircusComponentModel {
    * Gets the option to select multiple options from the drop downs.
    *
    * @returns
-   *      The boolean option to select multiple options the drop downs.
+   *        The boolean option to select multiple options the drop downs.
    */
   public multiple(): Promise<ZBooleanComponentModel> {
     return ZCircusBy.first(this.driver, ZBooleanComponentModel, "multiple");
@@ -66,7 +69,7 @@ export class ZChoicePageComponentModel extends ZCircusComponentModel {
    * Gets the option to remove clear support from the drop downs.
    *
    * @returns
-   *      The boolean option to remove clear support the drop downs.
+   *        The boolean option to remove clear support the drop downs.
    */
   public indelible(): Promise<ZBooleanComponentModel> {
     return ZCircusBy.first(this.driver, ZBooleanComponentModel, "indelible");

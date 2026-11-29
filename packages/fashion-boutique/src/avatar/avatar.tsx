@@ -13,6 +13,9 @@ import type { IZAvatarDescriptor } from "./avatar-descriptor.mjs";
 import { isAvatarFontAwesome } from "./avatar-font-awesome.mjs";
 import { isAvatarImage } from "./avatar-image.mjs";
 
+/**
+ * Props for displaying an image or Font Awesome avatar.
+ */
 export interface IZAvatar
   extends
     IZComponentValueReadonly<IZAvatarDescriptor>,
@@ -22,6 +25,12 @@ export interface IZAvatar
     IZComponentDisplay,
     IZComponentStyle {}
 
+/**
+ * Renders an avatar from a descriptor, or an empty container when no descriptor is recognized.
+ *
+ * @param props -
+ *        The descriptor and its display, sizing, and styling props.
+ */
 export function ZAvatar({
   className,
   display,

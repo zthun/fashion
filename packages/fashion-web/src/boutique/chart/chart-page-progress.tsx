@@ -10,6 +10,9 @@ import {
 import { ZSizeFixed } from "@zthun/fashion-tailor";
 import { useMemo } from "react";
 
+/**
+ * Demonstrates progress charts using character statistics.
+ */
 export function ZChartPageProgress() {
   const { success, error, tertiary, warning, component } = useFashionTheme();
 

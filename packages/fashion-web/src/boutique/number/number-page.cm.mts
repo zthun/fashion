@@ -6,6 +6,9 @@ import { trim } from "lodash-es";
  * Represents the component model for the number page.
  */
 export class ZNumberPageComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZNumberPage-root";
 
   /**

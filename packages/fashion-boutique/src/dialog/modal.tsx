@@ -21,6 +21,9 @@ import { useCss, useKeyframes } from "../theme/styled.js";
 import type { IZDialog } from "./use-dialog.js";
 import { useDialog } from "./use-dialog.js";
 
+/**
+ * Props for a modal dialog and its dimensions.
+ */
 export interface IZModal
   extends
     IZDialog,
@@ -37,6 +40,12 @@ const HeightChart = Object.freeze({
   ...createSizeChartVariedCss(),
 });
 
+/**
+ * Renders a modal dialog with optional header and footer content.
+ *
+ * @param props -
+ *        The modal content, dimensions, and dialog state props.
+ */
 export function ZModal(props: IZModal) {
   const {
     children,

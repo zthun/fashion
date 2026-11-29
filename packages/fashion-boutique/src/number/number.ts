@@ -20,5 +20,8 @@ export interface IZNumber<T = number>
     IZComponentLabel,
     IZComponentRequired,
     IZComponentStyle {
+  /**
+   * The amount added or subtracted for each increment.
+   */
   step?: number;
 }

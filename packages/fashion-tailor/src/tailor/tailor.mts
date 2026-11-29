@@ -18,10 +18,8 @@ export interface IZFashionTailor {
   /**
    * Converts a size enum to a spacing value.
    *
-   * This is mostly appropriate for margin, padding, and flex/grid gap.
-   * This does support a size of Fit, but that only truly works for
-   * margin, so be aware of that when requesting the size for padding
-   * and gap.
+   * Use fixed sizes for margin, padding, and layout gaps. The
+   * `ZSizeVaried.Default` preset returns `auto` for margins.
    *
    * @param size -
    *        The size to space out.
@@ -57,6 +55,9 @@ export interface IZFashionTailor {
   rounding(size?: ZSizeRounding): string;
 }
 
+/**
+ * Converts named sizes into CSS spacing, border thickness, and corner radii.
+ */
 export class ZFashionTailor {
   private _gaps = {
     ...createSizeChartFixedCss(createSizeChartFixedFibonacci(0.5, 1), "rem"),
@@ -95,18 +96,66 @@ export class ZFashionTailor {
     return updated;
   }
 
+  /**
+   * Creates a tailor with a custom fixed-size spacing chart.
+   *
+   * @param chart -
+   *        CSS spacing values keyed by fixed size.
+   * @returns
+   *        A new tailor with the supplied spacing chart.
+   */
   public gapsChart = this._sizeChart.bind(this, "_gaps");
+  /**
+   * Creates a tailor with a custom fixed-size border thickness chart.
+   *
+   * @param chart -
+   *        CSS border widths keyed by fixed size.
+   * @returns
+   *        A new tailor with the supplied thickness chart.
+   */
   public thicknessChart = this._sizeChart.bind(this, "_thickness");
+  /**
+   * Creates a tailor with a custom fixed-size rounding chart.
+   *
+   * @param chart -
+   *        CSS border radii keyed by fixed size.
+   * @returns
+   *        A new tailor with the supplied rounding chart.
+   */
   public roundingChart = this._sizeChart.bind(this, "_rounding");
 
+  /**
+   * Converts a margin, padding, or gap preset into a CSS value.
+   *
+   * @param size -
+   *        The spacing size, which defaults to medium.
+   * @returns
+   *        The CSS spacing value.
+   */
   public gap(size: ZSizeMargin = ZSizeFixed.Medium): string {
     return this._gaps[size];
   }
 
+  /**
+   * Converts a border or outline preset into a CSS width.
+   *
+   * @param size -
+   *        The thickness size, which defaults to extra small.
+   * @returns
+   *        The CSS border or outline width.
+   */
   public thickness(size: ZSizeThickness = ZSizeFixed.ExtraSmall): string {
     return this._thickness[size];
   }
 
+  /**
+   * Converts a rounding preset into a CSS border radius.
+   *
+   * @param size -
+   *        The rounding size, which defaults to no rounding.
+   * @returns
+   *        The CSS border radius.
+   */
   public rounding(size: ZSizeRounding = ZSizeVoid.None): string {
     return this._rounding[size];
   }

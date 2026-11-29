@@ -6,9 +6,18 @@ import { type IZComponentHierarchy, type IZComponentValue } from "../index.mjs";
 import type { IZFormState } from "./form-state.mjs";
 import { ZFormStateContext } from "./form-state.mjs";
 
+/**
+ * Props for a form with a committed object value and editable child fields.
+ */
 export interface IZForm
   extends IZComponentValue<object>, IZComponentHierarchy {}
 
+/**
+ * Renders a form that commits the draft on submit and restores the committed value on reset.
+ *
+ * @param props -
+ *        The committed value, change callback, and form content.
+ */
 export function ZForm(props: IZForm) {
   const { children, value, onValueChange } = props;
   const [original, setOriginal] = useAmbassadorState<object>(

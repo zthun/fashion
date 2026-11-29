@@ -16,7 +16,8 @@ import { ZFashionColors } from "./color/fashion-colors.js";
 /**
  * Represents the theme page.
  *
- * @returns The JSX to render the theme page.
+ * @returns
+ *        The JSX to render the theme page.
  */
 export function ZThemePage() {
   const {

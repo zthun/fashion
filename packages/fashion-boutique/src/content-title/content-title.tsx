@@ -11,6 +11,9 @@ import { ZFlex } from "../stack/flex.js";
 import { ZStack } from "../stack/stack.js";
 import { ZH2, ZSubtitle } from "../typography/typography.js";
 
+/**
+ * Props for a title with a heading, subheading, avatar, and adornments.
+ */
 export interface IZContentTitle
   extends
     IZComponentHeading,
@@ -18,6 +21,12 @@ export interface IZContentTitle
     IZComponentAvatar,
     IZComponentAdornment {}
 
+/**
+ * Arranges a heading and subheading alongside an optional avatar and adornments.
+ *
+ * @param props -
+ *        The title content and appearance props.
+ */
 export function ZContentTitle(props: IZContentTitle) {
   const { avatar, className, heading, prefix, subHeading, suffix } = props;
 

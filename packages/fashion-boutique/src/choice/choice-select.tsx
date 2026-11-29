@@ -20,6 +20,12 @@ import { useCss } from "../theme/styled.js";
 import type { IZChoice } from "./choice.js";
 import { useChoice } from "./choice.js";
 
+/**
+ * Renders a dropdown for choosing from a list of options.
+ *
+ * @param props -
+ *        The options, current selection, and rendering callbacks.
+ */
 export function ZChoiceSelect<O = any, V = O>(props: IZChoice<O, V>) {
   const { component, secondary, transparent, error } = useFashionTheme();
   const tailor = useFashionTailor();

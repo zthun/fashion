@@ -9,15 +9,27 @@ import { useFashionTailor, useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 import { useTypographyCss } from "../typography/typography.js";
 
+/**
+ * Props for a label associated with a form control.
+ */
 export interface IZLabel
   extends
     IZComponentHierarchy,
     IZComponentDomEvents<HTMLLabelElement>,
     IZComponentStyle,
     IZComponentRequired {
+  /**
+   * The ID of the control this label describes.
+   */
   htmlFor?: string;
 }
 
+/**
+ * Renders a themed HTML label.
+ *
+ * @param props -
+ *        The label content, styling, and control association.
+ */
 export function ZLabel(props: IZLabel) {
   const { error } = useFashionTheme();
   const tailor = useFashionTailor();

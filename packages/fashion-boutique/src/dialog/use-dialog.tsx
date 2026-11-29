@@ -9,6 +9,9 @@ import type { IZComponentHierarchy } from "../component/component-hierarchy.mjs"
 import type { IZComponentName } from "../component/component-name.mjs";
 import type { IZComponentStyle } from "../component/component-style.mjs";
 
+/**
+ * Shared props for Fashion components backed by a native dialog.
+ */
 export interface IZDialog
   extends
     IZComponentFashion,
@@ -16,19 +19,52 @@ export interface IZDialog
     IZComponentName,
     IZComponentCompact,
     IZComponentStyle {
+  /**
+   * Controls whether the dialog is open.
+   */
   open: boolean;
+  /**
+   * Prevents dismissal through Escape or a click outside the dialog.
+   */
   persistent?: boolean;
 
+  /**
+   * Called after the dialog closes.
+   */
   onClose?: () => void;
 
+  /**
+   * Renders the optional header.
+   */
   renderHeader?: () => ReactNode;
+  /**
+   * Renders the optional footer.
+   */
   renderFooter?: () => ReactNode;
 }
 
+/**
+ * Options for synchronizing a native dialog with component state.
+ */
 export interface IUseDialogOptions {
+  /**
+   * Runs after the dialog opens and before it receives focus.
+   */
   onAfterOpen?: () => Promise<void>;
 }
 
+/**
+ * Synchronizes a native dialog with its open prop and supplies dismissal handlers.
+ *
+ * @param current -
+ *        The native dialog element, or null before it is mounted.
+ * @param props -
+ *        The dialog state and dismissal props.
+ * @param options -
+ *        The optional action to perform after opening.
+ * @returns
+ *        Handlers for backdrop clicks and Escape.
+ */
 export function useDialog(
   current: HTMLDialogElement | null,
   props: IZDialog,

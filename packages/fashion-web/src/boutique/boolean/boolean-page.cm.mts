@@ -9,13 +9,16 @@ import {
  * Represents a component model for the boolean page.
  */
 export class ZBooleanPageComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZBooleanPage-root";
 
   /**
    * Gets the main checkbox demo component.
    *
    * @returns
-   *      The main checkbox demo component.
+   *        The main checkbox demo component.
    */
   public checkbox(): Promise<ZBooleanComponentModel> {
     return ZCircusBy.first(this.driver, ZBooleanComponentModel, "checkbox");
@@ -25,7 +28,7 @@ export class ZBooleanPageComponentModel extends ZCircusComponentModel {
    * Gets the main switch demo component.
    *
    * @returns
-   *      The main switch demo component.
+   *        The main switch demo component.
    */
   public switch(): Promise<ZBooleanComponentModel> {
     return ZCircusBy.first(this.driver, ZBooleanComponentModel, "switch");

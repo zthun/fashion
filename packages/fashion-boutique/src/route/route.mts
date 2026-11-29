@@ -5,7 +5,7 @@ import type { IZAvatarDescriptor } from "../avatar/avatar-descriptor.mjs";
 import { ZAvatarFontAwesomeBuilder } from "../avatar/avatar-font-awesome.mjs";
 
 /**
- * Represents some kind of endpoint.
+ * Describes a destination and its optional display metadata.
  */
 export interface IZRoute {
   /**
@@ -35,7 +35,7 @@ export interface IZRoute {
 }
 
 /**
- * Represents a builder for an {@link IZRoute} object.
+ * Builds an {@link IZRoute} with a path and optional display metadata.
  */
 export class ZRouteBuilder {
   private _route: IZRoute = { path: "" };
@@ -132,7 +132,7 @@ export class ZRouteBuilder {
    *
    * @param scope -
    *        The user or organization.
-   * @param project
+   * @param project -
    *        The target project.
    *
    * @returns
@@ -168,7 +168,7 @@ export class ZRouteBuilder {
    * Returns the route option.
    *
    * @returns
-   *      A shallow copy of the built route object.
+   *        A deep copy of the route with undefined properties omitted.
    */
   public build(): IZRoute {
     const route = cloneDeep(this._route);

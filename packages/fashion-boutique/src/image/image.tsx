@@ -19,6 +19,9 @@ import type { IZComponentWidth } from "../component/component-width.mjs";
 import { useFashionDevice } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Props for rendering a responsive image.
+ */
 export interface IZImageSource
   extends
     IZComponentSource,
@@ -27,6 +30,9 @@ export interface IZImageSource
     IZComponentHeight,
     IZComponentDisplay,
     IZComponentName {
+  /**
+   * Controls how the image fits its box. Defaults to `fill`.
+   */
   fit?: Property.ObjectFit;
 }
 
@@ -44,7 +50,8 @@ const ImageSizeChart = {
  * @param props -
  *        The properties for this component.
  *
- * @returns The jsx for this component.
+ * @returns
+ *        The jsx for this component.
  */
 export function ZImage(props: IZImageSource) {
   const device = useFashionDevice();

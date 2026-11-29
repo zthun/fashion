@@ -14,6 +14,9 @@ import { ZChoiceOptionComponentModel } from "./choice-option.cm.mjs";
  * Represents a generic common implementation of a ZChoiceComponent model.
  */
 export class ZChoiceComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZChoice-root";
 
   /**

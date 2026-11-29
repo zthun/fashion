@@ -20,7 +20,8 @@ import { useFashionState } from "../common/use-fashion-state.mjs";
 /**
  * Represents a demo for booleans.
  *
- * @returns The JSX to render the alerts demo page.
+ * @returns
+ *        The JSX to render the alerts demo page.
  */
 export function ZAlertPage() {
   const [heading, setHeading] = useState(true);

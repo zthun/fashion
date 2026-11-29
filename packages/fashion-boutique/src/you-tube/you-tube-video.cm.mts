@@ -4,6 +4,9 @@ import { ZCircusComponentModel } from "@zthun/cirque";
  * The component model for an embedded YouTube video.
  */
 export class ZYouTubeVideoComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZYouTubeVideo-root";
 
   /**

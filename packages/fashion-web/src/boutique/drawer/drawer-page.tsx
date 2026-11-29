@@ -23,7 +23,8 @@ import { useFashionState } from "../common/use-fashion-state.mjs";
 /**
  * Represents a demo for drawers.
  *
- * @returns The JSX to render the page.
+ * @returns
+ *        The JSX to render the page.
  */
 export function ZDrawerPage() {
   const [fashion, fashionName, setFashion] = useFashionState();

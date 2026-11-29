@@ -6,6 +6,9 @@ import type { IZComponentRequired } from "../component/component-required.mjs";
 import type { IZComponentStyle } from "../component/component-style.mjs";
 import type { IZComponentValue } from "../component/component-value.mjs";
 
+/**
+ * Shared props for a checkbox or switch.
+ */
 export interface IZBoolean<T>
   extends
     IZComponentDisabled,

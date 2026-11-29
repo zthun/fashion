@@ -1,5 +1,8 @@
 import { ZFashionBuilder, ZFashionStateBuilder } from "@zthun/fashion-theme";
 
+/**
+ * Builds the dark theme color scheme for interactive controls.
+ */
 export function createFashionComponent() {
   return new ZFashionBuilder()
     .name("Component")

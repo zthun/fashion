@@ -8,6 +8,9 @@ import { ZDataPointBuilder } from "./data-point.mjs";
  * Represents the component model for a chart.
  */
 export class ZChartComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZChart-root";
 
   /**

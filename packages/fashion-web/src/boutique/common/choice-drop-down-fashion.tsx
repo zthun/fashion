@@ -12,6 +12,9 @@ import {
 } from "@zthun/fashion-theme";
 import { identity, startCase } from "lodash-es";
 
+/**
+ * Props for choosing a color scheme from the active theme.
+ */
 export interface IZChoiceDropDownFashion
   extends IZComponentValue<ZFashionName>, IZComponentName {}
 

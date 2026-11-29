@@ -11,17 +11,35 @@ import { useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
 import { ZParagraph } from "../typography/typography.js";
 
+/**
+ * Props for a themed anchor.
+ */
 export interface IZLink
   extends
     IZComponentStyle,
     IZComponentDomEvents<HTMLAnchorElement>,
     IZComponentName,
     IZComponentLabel {
+  /**
+   * The color scheme for the link and its interaction states.
+   */
   fashion?: IZFashion;
+  /**
+   * The URL that the anchor opens.
+   */
   href?: string;
+  /**
+   * The browsing context in which to open the URL.
+   */
   target?: HTMLAttributeAnchorTarget;
 }
 
+/**
+ * Renders a themed anchor with text or React content as its label.
+ *
+ * @param props -
+ *        The destination, label, and appearance props.
+ */
 export function ZLink(props: IZLink) {
   const { primary } = useFashionTheme();
   const { className, name, href, fashion, label, target, ...rest } = props;

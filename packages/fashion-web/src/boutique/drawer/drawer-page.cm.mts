@@ -10,13 +10,16 @@ import type { ZSideAnchor } from "@zthun/helpful-fn";
  * Represents the component model for the drawer page.
  */
 export class ZDrawerPageComponentModel extends ZCircusComponentModel {
+  /**
+   * The CSS selector for the root element.
+   */
   public static readonly Selector = ".ZDrawerPage-root";
 
   /**
    * Gets the drawer open button.
    *
    * @returns
-   *      The open button.
+   *        The open button.
    */
   public open(): Promise<ZButtonComponentModel> {
     return ZCircusBy.first(this.driver, ZButtonComponentModel, "open-drawer");
@@ -26,7 +29,7 @@ export class ZDrawerPageComponentModel extends ZCircusComponentModel {
    * Gets the drawer close button.
    *
    * @returns
-   *      The close button.
+   *        The close button.
    */
   public close(): Promise<ZButtonComponentModel> {
     return ZCircusBy.first(this.driver, ZButtonComponentModel, "close-drawer");

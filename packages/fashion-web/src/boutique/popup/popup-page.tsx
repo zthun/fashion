@@ -13,6 +13,9 @@ import { useState } from "react";
 
 import { ZFashionRoutePopup } from "../../routes.mjs";
 
+/**
+ * Demonstrates popup placement relative to an anchor.
+ */
 export function ZPopupPage() {
   const [open, setOpen] = useState(false);
   const [attach, setAttach] = useState<HTMLElement>();

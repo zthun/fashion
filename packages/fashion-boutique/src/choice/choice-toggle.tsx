@@ -8,6 +8,12 @@ import { useCss } from "../theme/styled.js";
 import type { IZChoice, IZChoiceOption } from "./choice.js";
 import { useChoice } from "./choice.js";
 
+/**
+ * Renders options as toggle controls.
+ *
+ * @param props -
+ *        The options, current selection, and rendering callbacks.
+ */
 export function ZChoiceToggle<O, V>(props: IZChoice<O, V>) {
   const {
     className,

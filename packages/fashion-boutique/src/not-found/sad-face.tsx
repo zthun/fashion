@@ -2,6 +2,9 @@ import { css, cssJoinDefined } from "@zthun/helpful-fn";
 
 import { useCss } from "../theme/styled.js";
 
+/**
+ * Renders the illustration used by the missing-page view.
+ */
 export function ZSadFace() {
   const _className = useCss(css`
     & {

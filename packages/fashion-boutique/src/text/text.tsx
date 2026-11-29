@@ -29,7 +29,13 @@ export interface IZText
     IZComponentOrientation,
     IZComponentRequired,
     IZComponentStyle {
+  /**
+   * Makes the input non-editable while preserving its value.
+   */
   readOnly?: boolean;
+  /**
+   * Text shown while the control is empty.
+   */
   placeholder?: string;
 }
 
