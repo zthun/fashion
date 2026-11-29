@@ -6,10 +6,10 @@ Separate sections with a horizontal rule styled from the current theme.
 
 ## Exports
 
-| Export      | Description                  |
-| ----------- | ---------------------------- |
-| `ZDivider`  | Themed horizontal divider.   |
-| `IZDivider` | className and compact props. |
+| Export                           | Kind      | Description                  |
+| -------------------------------- | --------- | ---------------------------- |
+| [`ZDivider`](./divider.tsx#L19)  | Function  | Themed horizontal divider.   |
+| [`IZDivider`](./divider.tsx#L11) | Interface | className and compact props. |
 
 `compact` removes the divider's surrounding spacing.
 

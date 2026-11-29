@@ -6,10 +6,11 @@ Arrange a heading, subheading, avatar, and optional surrounding content.
 
 ## Exports
 
-| Export           | Description                                                |
-| ---------------- | ---------------------------------------------------------- |
-| `ZContentTitle`  | Reusable title layout for cards and banners.               |
-| `IZContentTitle` | Props for heading, subHeading, avatar, prefix, and suffix. |
+| Export                                                     | Kind      | Description                                                     |
+| ---------------------------------------------------------- | --------- | --------------------------------------------------------------- |
+| [`ZContentTitle`](./content-title.tsx#L30)                 | Function  | Reusable title layout for cards and banners.                    |
+| [`IZContentTitle`](./content-title.tsx#L17)                | Interface | Props for heading, subHeading, avatar, prefix, and suffix.      |
+| [`ZContentTitleComponentModel`](./content-title.cm.mts#L7) | Class     | Locates the avatar, heading, and adornments in a content title. |
 
 Heading and adornment props accept React nodes, allowing buttons or icons
 alongside the title.

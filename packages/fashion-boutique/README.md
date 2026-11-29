@@ -26,8 +26,8 @@ components, run the [demo website](../fashion-web/README.md).
 ## Features
 
 Import the public exports shown in each guide from `@zthun/fashion-boutique`.
-Use `import type` for TypeScript interfaces. Source-only features are identified
-in their guides.
+Use `import type` for interfaces and type aliases. The component models in the
+feature guides are for UI tests.
 
 For application-wide colors, wrap your components in `ZFashionThemeContext`; see
 the [theme guide](./src/theme/README.md) for an example.
@@ -36,6 +36,7 @@ the [theme guide](./src/theme/README.md) for an example.
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | [alert](./src/alert/README.md)                           | Display a themed feedback message with an optional heading and avatar.                 |
 | [async](./src/async/README.md)                           | Render content according to whether asynchronous data is loading, loaded, or errored.  |
+| [Avatar](./src/avatar/README.md)                         | Render a Font Awesome icon or image from an avatar descriptor.                         |
 | [banner](./src/banner/README.md)                         | Display a themed page banner containing arbitrary content.                             |
 | [banner-main](./src/banner-main/README.md)               | Compose a themed application shell with a title banner and padded main content.        |
 | [boolean](./src/boolean/README.md)                       | Edit boolean values with a checkbox or switch.                                         |
@@ -47,12 +48,13 @@ the [theme guide](./src/theme/README.md) for an example.
 | [card](./src/card/README.md)                             | Display content in a themed surface with an optional title and footer.                 |
 | [carousel](./src/carousel/README.md)                     | Show one item at a time with forward and reverse navigation.                           |
 | [chart](./src/chart/README.md)                           | Display progress as a portion of a total using a named data point.                     |
-| [chip](./src/chip/README.md)                             | Display a compact themed label with optional prefix and suffix content.                |
 | [choice](./src/choice/README.md)                         | Choose one or more values from a list of options.                                      |
 | [component](./src/component/README.md)                   | Compose shared TypeScript prop interfaces for custom components.                       |
 | [content-title](./src/content-title/README.md)           | Arrange a heading, subheading, avatar, and optional surrounding content.               |
 | [dialog](./src/dialog/README.md)                         | Display content in a modal, drawer, or popup backed by the native dialog element.      |
 | [divider](./src/divider/README.md)                       | Separate sections with a horizontal rule styled from the current theme.                |
+| [Explorer](./src/explorer/README.md)                     | Lay out main content next to a collapsible sidebar.                                    |
+| [Explorer Tree](./src/explorer-tree/README.md)           | Organize sidebar navigation into branches and selectable leaves.                       |
 | [form](./src/form/README.md)                             | Edit an object through metadata-driven fields and commit or reset its draft.           |
 | [full-screen](./src/full-screen/README.md)               | Fill the containing positioned element with a padded content region.                   |
 | [grid](./src/grid/README.md)                             | Arrange content using CSS Grid, responsive spans, or a twelve-column newspaper layout. |
@@ -66,6 +68,7 @@ the [theme guide](./src/theme/README.md) for an example.
 | [number](./src/number/README.md)                         | Edit a numeric value with text entry, spinner buttons, and arrow keys.                 |
 | [pagination](./src/pagination/README.md)                 | Navigate pages and change page size for a data request.                                |
 | [refresh](./src/refresh/README.md)                       | Request a fresh retrieval by rebuilding the current data request.                      |
+| [Route](./src/route/README.md)                           | Build destinations with paths, labels, descriptions, and avatars.                      |
 | [router](./src/router/README.md)                         | Configure hash-based navigation and nested routes.                                     |
 | [search](./src/search/README.md)                         | Update a data request with a search string and return to its first page.               |
 | [stack](./src/stack/README.md)                           | Arrange content using Flexbox with configurable direction, gaps, and alignment.        |
@@ -76,3 +79,22 @@ the [theme guide](./src/theme/README.md) for an example.
 | [typography](./src/typography/README.md)                 | Display headings and text with consistent sizes, weights, and theme colors.            |
 | [wizard](./src/wizard/README.md)                         | Guide users through a series of pages with Previous, Next, and Finish controls.        |
 | [you-tube](./src/you-tube/README.md)                     | Embed a YouTube video in a responsive container with a 16:9 aspect ratio.              |
+
+For contributors, see the
+[source guide for the internal chip component](./src/chip/README.md).
+
+## Usage
+
+```tsx
+import { ZButton, ZCard, ZStyled } from "@zthun/fashion-boutique";
+
+export function App() {
+  return (
+    <ZStyled>
+      <ZCard TitleProps={{ heading: "Welcome" }}>
+        <ZButton label="Continue" />
+      </ZCard>
+    </ZStyled>
+  );
+}
+```

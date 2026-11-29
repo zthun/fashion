@@ -6,10 +6,11 @@ Display breadcrumbs above the content of a nested route.
 
 ## Exports
 
-| Export                | Description                                     |
-| --------------------- | ----------------------------------------------- |
-| `ZBreadcrumbsOutlet`  | Combines ZBreadcrumbsLocation with ZOutlet.     |
-| `IZBreadcrumbsOutlet` | Props including breadcrumbsProps for the trail. |
+| Export                                                               | Kind      | Description                                     |
+| -------------------------------------------------------------------- | --------- | ----------------------------------------------- |
+| [`ZBreadcrumbsOutlet`](./breadcrumbs-outlet.tsx#L24)                 | Function  | Combines ZBreadcrumbsLocation with ZOutlet.     |
+| [`IZBreadcrumbsOutlet`](./breadcrumbs-outlet.tsx#L14)                | Interface | Props including breadcrumbsProps for the trail. |
+| [`ZBreadcrumbsOutletComponentModel`](./breadcrumbs-outlet.cm.mts#L8) | Class     | The component model for the breadcrumb outlet.  |
 
 Use this component as a parent route element. Its outlet renders the matching
 child route.

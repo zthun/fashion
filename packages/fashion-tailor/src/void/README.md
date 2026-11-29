@@ -6,12 +6,12 @@ Represent the absence of size and convert it to a zero value.
 
 ## Exports
 
-| Export                    | Description                                         |
-| ------------------------- | --------------------------------------------------- |
-| `ZSizeVoid`               | Enum with None = "none".                            |
-| `ZSizeChartVoid`          | Record mapping the None size to a value.            |
-| `createSizeChartVoidCss`  | Creates a chart mapping None to the CSS string "0". |
-| `createSizeChartVoidZero` | Creates a chart mapping None to the number 0.       |
+| Export                                                      | Kind       | Description                                         |
+| ----------------------------------------------------------- | ---------- | --------------------------------------------------- |
+| [`createSizeChartVoidCss`](./size-chart-void-css.mts#L14)   | Function   | Creates a chart mapping None to the CSS string "0". |
+| [`createSizeChartVoidZero`](./size-chart-void-zero.mts#L10) | Function   | Creates a chart mapping None to the number 0.       |
+| [`ZSizeVoid`](./size-void.mts#L4)                           | Enum       | Enum with None = "none".                            |
+| [`ZSizeChartVoid`](./size-void.mts#L16)                     | Type alias | Record mapping the None size to a value.            |
 
 Use the CSS chart for style values and the numeric chart for calculations.
 Combine these charts with fixed or varied charts to support additional size

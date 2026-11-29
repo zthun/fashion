@@ -7,11 +7,15 @@ element.
 
 ## Exports
 
-| Export               | Description                                      |
-| -------------------- | ------------------------------------------------ |
-| `ZModal / IZModal`   | Centered dialog with configurable dimensions.    |
-| `ZDrawer / IZDrawer` | Dialog anchored to a side.                       |
-| `ZPopup / IZPopup`   | Dialog positioned relative to an attach element. |
+| Export                                         | Kind      | Description                                                     |
+| ---------------------------------------------- | --------- | --------------------------------------------------------------- |
+| [`ZDrawer`](./drawer.tsx#L34)                  | Function  | Renders a dialog as an edge-aligned drawer.                     |
+| [`ZModal`](./modal.tsx#L49)                    | Function  | Renders a modal dialog with optional header and footer content. |
+| [`ZPopup`](./popup.tsx#L66)                    | Function  | Renders a dialog positioned relative to an anchor element.      |
+| [`IZDrawer`](./drawer.tsx#L21)                 | Interface | Props for a dialog aligned to an edge of the viewport.          |
+| [`IZModal`](./modal.tsx#L27)                   | Interface | Props for a modal dialog and its dimensions.                    |
+| [`IZPopup`](./popup.tsx#L35)                   | Interface | Props for positioning a popup relative to an anchor.            |
+| [`ZDialogComponentModel`](./dialog.cm.mts#L13) | Class     | Inspects the parts and native open state of a dialog.           |
 
 Control visibility with `open` and update it in `onClose`. `persistent` prevents
 backdrop and Escape dismissal. Header and footer callbacks render additional

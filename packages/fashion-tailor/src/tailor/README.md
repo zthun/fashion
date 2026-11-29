@@ -6,10 +6,10 @@ Convert size presets into CSS spacing, border thickness, and corner rounding.
 
 ## Exports
 
-| Export            | Description                                                                        |
-| ----------------- | ---------------------------------------------------------------------------------- |
-| `ZFashionTailor`  | Provides gap, thickness, and rounding conversions and chart customization methods. |
-| `IZFashionTailor` | Contract for the three size conversion methods.                                    |
+| Export                                | Kind      | Description                                                                        |
+| ------------------------------------- | --------- | ---------------------------------------------------------------------------------- |
+| [`ZFashionTailor`](./tailor.mts#L61)  | Class     | Provides gap, thickness, and rounding conversions and chart customization methods. |
+| [`IZFashionTailor`](./tailor.mts#L17) | Interface | Contract for the three size conversion methods.                                    |
 
 `gap()` defaults to Medium (`1.5rem`), `thickness()` to ExtraSmall
 (`0.0625rem`), and `rounding()` to None (`0`). Fixed sizes use `rem` units; None

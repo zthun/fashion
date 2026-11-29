@@ -6,10 +6,10 @@ Display a themed page banner containing arbitrary content.
 
 ## Exports
 
-| Export     | Description                             |
-| ---------- | --------------------------------------- |
-| `ZBanner`  | Container with the banner role.         |
-| `IZBanner` | Children, fashion, and className props. |
+| Export                         | Kind      | Description                             |
+| ------------------------------ | --------- | --------------------------------------- |
+| [`ZBanner`](./banner.tsx#L23)  | Function  | Container with the banner role.         |
+| [`IZBanner`](./banner.tsx#L14) | Interface | Children, fashion, and className props. |
 
 Uses the theme's `primary` fashion by default.
 

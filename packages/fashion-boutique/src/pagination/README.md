@@ -6,11 +6,13 @@ Navigate pages and change page size for a data request.
 
 ## Exports
 
-| Export                              | Description                                           |
-| ----------------------------------- | ----------------------------------------------------- |
-| `ZPagination / IZPagination`        | Paging controls using a data source to count results. |
-| `ZPaginationSizesMultiplesOfFive`   | Page sizes: 25, 50, 100, and 200.                     |
-| `ZPaginationSizesMultiplesOfTwelve` | Page sizes: 24, 48, 96, and 192.                      |
+| Export                                                      | Kind      | Description                                                                  |
+| ----------------------------------------------------------- | --------- | ---------------------------------------------------------------------------- |
+| [`ZPagination`](./pagination.tsx#L68)                       | Function  | Displays the result count and controls for changing page or page size.       |
+| [`ZPaginationSizesMultiplesOfFive`](./pagination.tsx#L50)   | Constant  | Page sizes: 25, 50, 100, and 200.                                            |
+| [`ZPaginationSizesMultiplesOfTwelve`](./pagination.tsx#L54) | Constant  | Page sizes: 24, 48, 96, and 192.                                             |
+| [`IZPagination`](./pagination.tsx#L29)                      | Interface | Props for paging a data request against a source.                            |
+| [`ZPaginationComponentModel`](./pagination.cm.mts#L11)      | Class     | Locates the loading state, error message, and controls of a pagination view. |
 
 Use the same `dataSource` and request as your results view. `sizes` configures
 page-size choices; `infinity` configures the label for all results.

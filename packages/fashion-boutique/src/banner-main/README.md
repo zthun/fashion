@@ -6,10 +6,11 @@ Compose a themed application shell with a title banner and padded main content.
 
 ## Exports
 
-| Export         | Description                                                  |
-| -------------- | ------------------------------------------------------------ |
-| `ZBannerMain`  | Combines ZStyled, ZBanner, ZContentTitle, and a main region. |
-| `IZBannerMain` | Children and TitleProps for the page header.                 |
+| Export                                                 | Kind      | Description                                                  |
+| ------------------------------------------------------ | --------- | ------------------------------------------------------------ |
+| [`ZBannerMain`](./banner-main.tsx#L24)                 | Function  | Combines ZStyled, ZBanner, ZContentTitle, and a main region. |
+| [`IZBannerMain`](./banner-main.tsx#L14)                | Interface | Children and TitleProps for the page header.                 |
+| [`ZBannerMainComponentModel`](./banner-main.cm.mts#L9) | Class     | The component model for the banner main component.           |
 
 `TitleProps` accepts headings, an avatar, and prefix or suffix content. The
 shell applies global body styling through `ZStyled`.

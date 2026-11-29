@@ -4,15 +4,8 @@
 
 Display a compact themed label with optional prefix and suffix content.
 
-## Exports
-
-| Export   | Description                                             |
-| -------- | ------------------------------------------------------- |
-| `ZChip`  | Source component with prefix, body, and suffix regions. |
-| `IZChip` | Source interface for chip props.                        |
-
-`ZChip` and `IZChip` are not exported from the package root. The example uses a
-relative import from within this source directory.
+The chip is used from its source directory. The example uses a relative import
+to illustrate this usage.
 
 ## Usage
 

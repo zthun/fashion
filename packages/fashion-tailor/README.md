@@ -31,7 +31,7 @@ Import the public exports shown in each feature guide from
 
 ## Shared size types
 
-The package also exports these types from `src/size.mts`:
+The package also exports these types from [size.mts](./src/size.mts).
 
 | Type                        | Accepted sizes                                    |
 | --------------------------- | ------------------------------------------------- |
