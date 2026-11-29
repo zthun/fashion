@@ -60,6 +60,7 @@ export function ZAvatar({
         name={value?.name}
         family={value?.family}
         animation={value?.animation}
+        style={value?.style}
         width={width}
         fashion={fashion}
         display={display}
