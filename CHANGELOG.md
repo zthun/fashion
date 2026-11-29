@@ -3,6 +3,40 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [15.1.0](https://github.com/zthun/fashion/compare/v15.0.4...v15.1.0) (2026-11-29)
+
+### Bug Fixes
+
+- breadcrumbs location link now properly uses inherit fashion ([2dac600](https://github.com/zthun/fashion/commit/2dac600ad51b7f09898b16a71d511769ead338ee))
+- list component now has a tiny margin between items ([f4d9e5f](https://github.com/zthun/fashion/commit/f4d9e5f19c5a7f5e778014bb39a994a92a3a5ba9))
+
+### Features
+
+- add the explorer list nav ([8d1e852](https://github.com/zthun/fashion/commit/8d1e8526d0aeaa74a95f4ef074941e2e7cf276cc))
+- avatar can set dimensions ([81440db](https://github.com/zthun/fashion/commit/81440db4e37ac6f1b93ccf501d82d4b771d5f202))
+- avatar renders an icon or image ([1b2a42a](https://github.com/zthun/fashion/commit/1b2a42adbbd9798835cb3fefbbfb74d6373c717d))
+- bottom of explorer shows external links ([1231816](https://github.com/zthun/fashion/commit/1231816e23067a670bb488637100cbec62458db3))
+- change to an explorer layout ([ad6d834](https://github.com/zthun/fashion/commit/ad6d834a4b78a3e2abb683aa659af53090c2a008))
+- component display adds a display property ([0f26dfb](https://github.com/zthun/fashion/commit/0f26dfbf0625d2f5ca6773f5cc8838e121f0886f))
+- component tab index adds focus support ([0072d13](https://github.com/zthun/fashion/commit/0072d13cb29ff3a251eba81e818a14686e4b5aed))
+- explorer externals shows links that open in a separate window ([7ec7c8d](https://github.com/zthun/fashion/commit/7ec7c8d5aa40586dae1274acf236b225e1078d87))
+- explorer layout ([dac60c8](https://github.com/zthun/fashion/commit/dac60c8927d4cdf0df78c75f33ef83190e18f28a))
+- explorer title lets you group something ([16659bd](https://github.com/zthun/fashion/commit/16659bdb977dad4c3511dda65befac1f002379ad))
+- explorer tree branch highlights if any children are highlighted ([0c062e0](https://github.com/zthun/fashion/commit/0c062e09f7a0a8047848de7f6cf969e4c105d5dd))
+- explorer tree node ([a23b9bb](https://github.com/zthun/fashion/commit/a23b9bbf54329c8b353fb1ce479ba6a6e906eee6))
+- explorer tree node route ([139d043](https://github.com/zthun/fashion/commit/139d043af9e5248217b826afd61c1b7227c66634))
+- explorer tree node route ([0c26876](https://github.com/zthun/fashion/commit/0c26876ef2d6e86a727befe86269d12f6ba70701))
+- explorer view shows the title ([9ab80d5](https://github.com/zthun/fashion/commit/9ab80d5e157a294634cef6b5e42258d92575d09e))
+- images, icons, and avatars now support display properties ([a0212ae](https://github.com/zthun/fashion/commit/a0212aebafcbace7efbd72889aa0707571813609))
+- link can specify the target now ([afc5587](https://github.com/zthun/fashion/commit/afc558794573b67fa80fe60261bd85c0df23d4cf))
+- link to github ([4886d41](https://github.com/zthun/fashion/commit/4886d419c547d6bdf6bc5a8dd0083f00bc407311))
+- route can build a github object ([87095df](https://github.com/zthun/fashion/commit/87095df23a0d4341e3e7b1b70d40f05c46fd3764))
+- route describes a ui path description ([ebd23b2](https://github.com/zthun/fashion/commit/ebd23b273217b189d0fefe40505b96f30fc576ff))
+- stack can now acquire focus ([98edf85](https://github.com/zthun/fashion/commit/98edf85b63cc1960e9c7e7ea780b9f480df9cd1d))
+- the boutique page has been collapsed into the sidebar ([7d34ea5](https://github.com/zthun/fashion/commit/7d34ea51ed9522f81308c73fe8d5f1c90e7e3cc4))
+- the home page now just redirects you to the boutique ([772dc2d](https://github.com/zthun/fashion/commit/772dc2de172e169403d3a9dffd386d4a9c7a2ea7))
+- useRouteMatcher ([6cab45f](https://github.com/zthun/fashion/commit/6cab45f949cb7a823cd31ac865ce7349e67cbb34))
+
 ## [15.0.4](https://github.com/zthun/fashion/compare/v15.0.3...v15.0.4) (2026-10-14)
 
 **Note:** Version bump only for package @zthun/fashion

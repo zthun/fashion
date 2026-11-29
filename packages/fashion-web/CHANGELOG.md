@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [15.1.0](https://github.com/zthun/fashion/compare/v15.0.4...v15.1.0) (2026-11-29)
+
+### Features
+
+- bottom of explorer shows external links ([1231816](https://github.com/zthun/fashion/commit/1231816e23067a670bb488637100cbec62458db3))
+- change to an explorer layout ([ad6d834](https://github.com/zthun/fashion/commit/ad6d834a4b78a3e2abb683aa659af53090c2a008))
+- explorer view shows the title ([9ab80d5](https://github.com/zthun/fashion/commit/9ab80d5e157a294634cef6b5e42258d92575d09e))
+- link to github ([4886d41](https://github.com/zthun/fashion/commit/4886d419c547d6bdf6bc5a8dd0083f00bc407311))
+- the boutique page has been collapsed into the sidebar ([7d34ea5](https://github.com/zthun/fashion/commit/7d34ea51ed9522f81308c73fe8d5f1c90e7e3cc4))
+- the home page now just redirects you to the boutique ([772dc2d](https://github.com/zthun/fashion/commit/772dc2de172e169403d3a9dffd386d4a9c7a2ea7))
+
 ## [15.0.4](https://github.com/zthun/fashion/compare/v15.0.3...v15.0.4) (2026-10-14)
 
 **Note:** Version bump only for package @zthun/fashion-web
