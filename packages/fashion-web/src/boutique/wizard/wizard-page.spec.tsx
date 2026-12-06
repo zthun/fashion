@@ -6,7 +6,7 @@ import type { MemoryHistory } from "history";
 import { createMemoryHistory } from "history";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { ZFashionRouteBoutique } from "../../routes.mjs";
+import { ZFashionRouteTheme } from "../../routes.mjs";
 import { ZWizardPageComponentModel } from "./wizard-page.cm.mjs";
 import { ZWizardPage } from "./wizard-page.js";
 
@@ -60,7 +60,7 @@ describe("ZWizardPage", () => {
     expect(actual).toBeFalsy();
   });
 
-  it("should navigate back to the boutique page when the user finishes the wizard", async () => {
+  it("should navigate back to the theme page when the user finishes the wizard", async () => {
     // Arrange.
     const target = await createTestTarget();
     const next = await (await target.wizard()).next();
@@ -73,6 +73,6 @@ describe("ZWizardPage", () => {
     await finish?.click();
     const actual = history.location.pathname;
     // Assert.
-    expect(actual).toEqual(`/${ZFashionRouteBoutique.path}`);
+    expect(actual).toEqual(`/${ZFashionRouteTheme.path}`);
   });
 });
