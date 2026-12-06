@@ -9,7 +9,9 @@ import { useAmbassadorState } from "@zthun/helpful-react";
 import type { ReactNode } from "react";
 import { useCallback } from "react";
 
+import { ZBanner } from "../banner/banner.js";
 import { ZBox } from "../box/box.js";
+import type { IZComponentHeading } from "../component/component-heading.mjs";
 import type { IZComponentHierarchy } from "../component/component-hierarchy.mjs";
 import { ZIconFontAwesome } from "../icon/icon-font-awesome.js";
 import { ZStack } from "../stack/stack.js";
@@ -19,16 +21,19 @@ import {
   useFashionTheme,
 } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
+import { ZHidden } from "../visibility/hidden.mjs";
 import { ZExplorerContext } from "./use-explorer.mjs";
 
 /**
  * Props for an application layout with a collapsible sidebar.
  */
-export interface IZExplorer extends IZComponentHierarchy {
+export interface IZExplorer
+  extends IZComponentHierarchy, Pick<IZComponentHeading, "heading"> {
   /**
    * The controlled expansion state. An uncontrolled sidebar starts collapsed.
    */
   expanded?: boolean;
+
   /**
    * Content to place in the sidebar.
    */
@@ -49,6 +54,7 @@ export interface IZExplorer extends IZComponentHierarchy {
 export function ZExplorer({
   children,
   expanded,
+  heading,
   onExpandedChange,
   sidebar,
 }: IZExplorer) {
@@ -107,11 +113,14 @@ export function ZExplorer({
       overflow: auto;
     }
 
+    .ZExplorer-content {
+      padding-left: ${width};
+      transition: padding-left 200ms ease-in-out;
+    }
+
     /* Two gaps are for the nav left gap and the right gap offset by the width */
     .ZExplorer-main {
       padding: ${gap};
-      padding-left: calc(${width} + ${gap});
-      transition: padding-left 200ms ease-in-out;
     }
 
     ${device.break(ZSizeFixed.Medium)} {
@@ -123,14 +132,14 @@ export function ZExplorer({
         box-shadow: 0.5rem 0 0.5rem rgba(0, 0, 0, 0.33);
       }
 
-      .ZExplorer-main {
-        padding-left: calc(${widthCollapsed} + ${gap});
+      .ZExplorer-content {
+        padding-left: ${widthCollapsed};
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .ZExplorer-nav,
-      .ZExplorer-main,
+      .ZExplorer-content,
       .ZExplorer-backdrop {
         transition: none;
       }
@@ -185,7 +194,15 @@ export function ZExplorer({
           </ZBox>
         </nav>
 
-        <main className="ZExplorer-main">{children}</main>
+        <div className="ZExplorer-content">
+          <ZHidden on={!heading}>
+            <header className="ZExplorer-heading">
+              <ZBanner fashion={surface}>{heading}</ZBanner>
+            </header>
+          </ZHidden>
+
+          <main className="ZExplorer-main">{children}</main>
+        </div>
       </div>
     </ZExplorerContext>
   );
