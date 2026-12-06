@@ -14,7 +14,6 @@ import {
 import { ZSizeFixed } from "@zthun/fashion-tailor";
 import ZThemeDark from "@zthun/fashion-theme-dark";
 import { ZOrientation } from "@zthun/helpful-fn";
-import { ZUrlBuilder } from "@zthun/webigail-url";
 
 import { ZAlertPage } from "../boutique/alert/alert-page.js";
 import { ZBooleanPage } from "../boutique/boolean/boolean-page.js";
@@ -47,6 +46,7 @@ import {
   ZFashionRouteChoice,
   ZFashionRouteDrawer,
   ZFashionRouteForm,
+  ZFashionRouteGithub,
   ZFashionRouteGridView,
   ZFashionRouteImage,
   ZFashionRouteList,
@@ -63,8 +63,6 @@ import {
 } from "../routes.mjs";
 import { ZThemePage } from "../theme/theme-page.js";
 import { ZFashionSidebar } from "./sidebar.js";
-
-const Github = new ZUrlBuilder().github("zthun").build();
 
 /**
  * Renders the demo routes in an Explorer layout with a GitHub profile link in the header.
@@ -86,7 +84,7 @@ export function ZFashionApp() {
               justify={{ content: "end" }}
             >
               <ZLink
-                href={Github}
+                href={ZFashionRouteGithub.path}
                 target="_blank"
                 label={
                   <ZIconFontAwesome
