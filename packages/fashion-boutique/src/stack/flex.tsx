@@ -12,10 +12,12 @@ export interface IZFlex extends IZComponentHierarchy, IZComponentStyle {
    * The initial main-axis size of the flex item.
    */
   basis?: Property.FlexBasis;
+
   /**
    * The proportion of available space the item can grow to take.
    */
   grow?: Property.FlexGrow;
+
   /**
    * The proportion by which the item can shrink.
    */
