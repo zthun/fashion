@@ -22,7 +22,8 @@ export interface IZExplorerTreeNodeRoute
   matchStrategy?: ZRouteMatchStrategy;
 
   /**
-   * Properties for the avatar displayed in this component.
+   * Customizes the route avatar. Its width and height
+   * both default to `ZSizeFixed.Small`.
    */
   AvatarProps?: Omit<IZAvatar, "value" | "className" | "display">;
 }

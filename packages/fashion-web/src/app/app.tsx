@@ -67,10 +67,10 @@ import { ZFashionSidebar } from "./sidebar.js";
 const Github = new ZUrlBuilder().github("zthun").build();
 
 /**
- * Represents the root entry point into the application.
+ * Renders the demo routes in an Explorer layout with a GitHub profile link in the header.
  *
  * @returns
- *        The jsx to render the fashion web application.
+ *        The themed application shell and route content.
  */
 export function ZFashionApp() {
   const { secondary } = useFashionTheme();

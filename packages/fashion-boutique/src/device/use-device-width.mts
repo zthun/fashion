@@ -14,6 +14,18 @@ function subscribeToViewportResize(onResize: () => void) {
   return () => controller.abort();
 }
 
+/**
+ * Reads the device size for the current layout
+ * viewport using the active breakpoint chart.
+ *
+ * Resize events update the snapshot when the device
+ * size changes. Server rendering and initial hydration
+ * resolve the size at a viewport width of zero.
+ *
+ * @returns
+ *        The first device size whose maximum width
+ *        includes the viewport, or `xl` if none does.
+ */
 export function useDeviceWidth(): ZSizeFixed {
   const device = useFashionDevice();
 

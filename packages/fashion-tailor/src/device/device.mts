@@ -2,7 +2,7 @@ import type { ZSizeChartFixed } from "../fixed/size-fixed.mjs";
 import { ZSizeFixed } from "../fixed/size-fixed.mjs";
 
 /**
- * Generates CSS media queries for named device widths.
+ * Provides maximum viewport widths in pixels by fixed device size and generates CSS media queries.
  */
 export interface IZFashionDevice extends ZSizeChartFixed<number> {
   /**
@@ -18,7 +18,7 @@ export interface IZFashionDevice extends ZSizeChartFixed<number> {
 }
 
 /**
- * Generates CSS media queries using a configurable width chart.
+ * Provides the default device widths and generates CSS media queries.
  */
 export class ZFashionDevice implements IZFashionDevice {
   private static readonly Widths: ZSizeChartFixed<number> = {
@@ -37,22 +37,27 @@ export class ZFashionDevice implements IZFashionDevice {
     [ZSizeFixed.ExtraLarge]: "Infinity",
   } as const;
 
+  /** The maximum extra-small viewport width in pixels. */
   public get [ZSizeFixed.ExtraSmall](): number {
     return ZFashionDevice.Widths[ZSizeFixed.ExtraSmall];
   }
 
+  /** The maximum small viewport width in pixels. */
   public get [ZSizeFixed.Small](): number {
     return ZFashionDevice.Widths[ZSizeFixed.Small];
   }
 
+  /** The maximum medium viewport width in pixels. */
   public get [ZSizeFixed.Medium](): number {
     return ZFashionDevice.Widths[ZSizeFixed.Medium];
   }
 
+  /** The maximum large viewport width in pixels. */
   public get [ZSizeFixed.Large](): number {
     return ZFashionDevice.Widths[ZSizeFixed.Large];
   }
 
+  /** The unbounded extra-large viewport width, represented by `Infinity`. */
   public get [ZSizeFixed.ExtraLarge](): number {
     return ZFashionDevice.Widths[ZSizeFixed.ExtraLarge];
   }

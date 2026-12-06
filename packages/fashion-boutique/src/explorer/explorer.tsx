@@ -25,7 +25,8 @@ import { ZHidden } from "../visibility/hidden.mjs";
 import { ZExplorerContext } from "./use-explorer.mjs";
 
 /**
- * Props for an application layout with a collapsible sidebar.
+ * Props for an application layout with a collapsible sidebar
+ * and an optional header.
  */
 export interface IZExplorer
   extends IZComponentHierarchy, Pick<IZComponentHeading, "heading"> {
@@ -46,10 +47,14 @@ export interface IZExplorer
 }
 
 /**
- * Renders a collapsible sidebar alongside the main content. On smaller screens the expanded sidebar overlays the content.
+ * Renders an optional header banner above the main
+ * content and a collapsible sidebar alongside it.
+ *
+ * On smaller screens the expanded sidebar overlays the content.
  *
  * @param props -
- *        The sidebar content, main content, and expansion control props.
+ *        The sidebar content, optional banner heading, main
+ *        content, and expansion controls.
  */
 export function ZExplorer({
   children,
