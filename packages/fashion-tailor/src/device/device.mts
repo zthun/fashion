@@ -21,37 +21,29 @@ export interface IZFashionDevice extends ZSizeChartFixed<number> {
  * Provides the default device widths and generates CSS media queries.
  */
 export class ZFashionDevice implements IZFashionDevice {
-  private static readonly Widths: ZSizeChartFixed<number> = {
-    [ZSizeFixed.ExtraSmall]: 600,
-    [ZSizeFixed.Small]: 900,
-    [ZSizeFixed.Medium]: 1200,
-    [ZSizeFixed.Large]: 1536,
-    [ZSizeFixed.ExtraLarge]: Infinity,
-  } as const;
-
   /** The maximum extra-small viewport width in pixels. */
   public get [ZSizeFixed.ExtraSmall](): number {
-    return ZFashionDevice.Widths[ZSizeFixed.ExtraSmall];
+    return 600;
   }
 
   /** The maximum small viewport width in pixels. */
   public get [ZSizeFixed.Small](): number {
-    return ZFashionDevice.Widths[ZSizeFixed.Small];
+    return 900;
   }
 
   /** The maximum medium viewport width in pixels. */
   public get [ZSizeFixed.Medium](): number {
-    return ZFashionDevice.Widths[ZSizeFixed.Medium];
+    return 1200;
   }
 
   /** The maximum large viewport width in pixels. */
   public get [ZSizeFixed.Large](): number {
-    return ZFashionDevice.Widths[ZSizeFixed.Large];
+    return 1536;
   }
 
   /** The unbounded extra-large viewport width, represented by `Infinity`. */
   public get [ZSizeFixed.ExtraLarge](): number {
-    return ZFashionDevice.Widths[ZSizeFixed.ExtraLarge];
+    return Infinity;
   }
 
   /**
