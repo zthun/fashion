@@ -29,14 +29,6 @@ export class ZFashionDevice implements IZFashionDevice {
     [ZSizeFixed.ExtraLarge]: Infinity,
   } as const;
 
-  private static readonly Breakpoints: ZSizeChartFixed<string> = {
-    [ZSizeFixed.ExtraSmall]: `${ZFashionDevice.Widths.xs}px`,
-    [ZSizeFixed.Small]: `${ZFashionDevice.Widths.xs}px`,
-    [ZSizeFixed.Medium]: `${ZFashionDevice.Widths.xs}px`,
-    [ZSizeFixed.Large]: `${ZFashionDevice.Widths.xs}px`,
-    [ZSizeFixed.ExtraLarge]: "Infinity",
-  } as const;
-
   /** The maximum extra-small viewport width in pixels. */
   public get [ZSizeFixed.ExtraSmall](): number {
     return ZFashionDevice.Widths[ZSizeFixed.ExtraSmall];
@@ -66,7 +58,8 @@ export class ZFashionDevice implements IZFashionDevice {
    * {@inheritDoc IZFashionDevice.break}
    */
   public break(size: ZSizeFixed): string {
-    const width = ZFashionDevice.Breakpoints[size];
+    const isXl = size === ZSizeFixed.ExtraLarge;
+    const width = isXl ? "Infinity" : `${this[size]}px`;
     return `@media only screen and (max-width: ${width})`;
   }
 }

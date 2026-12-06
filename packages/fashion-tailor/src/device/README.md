@@ -28,9 +28,8 @@ When upgrading from `v15.1.0`, use `device[size]` for numeric widths and
 `device.break(size)` for complete media queries. The former `breakpoints`
 property was removed.
 
-The current `ZFashionDevice.break()` implementation emits `600px` for `xs`,
-`sm`, `md`, and `lg`. Use the numeric properties when you need the width from
-the chart. For CSS, use `xl` as the base style without a media query.
+`ZFashionDevice.break()` uses the width for the requested breakpoint. For CSS,
+use `xl` as the base style without a media query.
 
 ## Usage
 
