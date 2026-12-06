@@ -45,8 +45,8 @@ export function ZExplorerTreeNodeRoute({
       avatar={
         <ZAvatar
           value={avatar}
-          width={ZSizeFixed.ExtraSmall}
-          height={ZSizeFixed.ExtraSmall}
+          width={ZSizeFixed.Small}
+          height={ZSizeFixed.Small}
           display="block"
         />
       }
