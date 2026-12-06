@@ -1,6 +1,7 @@
 import { ZSizeFixed } from "@zthun/fashion-tailor";
 import { cssJoinDefined } from "@zthun/helpful-fn";
 
+import type { IZAvatar } from "../avatar/avatar.js";
 import { ZAvatar } from "../avatar/avatar.js";
 import type { IZComponentStyle } from "../component/component-style.mjs";
 import type { IZComponentValueReadonly } from "../component/component-value.mjs";
@@ -19,6 +20,11 @@ export interface IZExplorerTreeNodeRoute
    * Controls how the current pathname is compared with the route path. Defaults to prefix matching.
    */
   matchStrategy?: ZRouteMatchStrategy;
+
+  /**
+   * Properties for the avatar displayed in this component.
+   */
+  AvatarProps?: Omit<IZAvatar, "value" | "className" | "display">;
 }
 
 /**
@@ -34,6 +40,8 @@ export function ZExplorerTreeNodeRoute({
   className,
   value,
   matchStrategy,
+
+  AvatarProps,
 }: IZExplorerTreeNodeRoute) {
   const { avatar, name, path } = value;
   const isMatch = useRouteMatcher();
@@ -44,9 +52,10 @@ export function ZExplorerTreeNodeRoute({
       className={cssJoinDefined("ZExplorerTreeNodeRoute-root", className)}
       avatar={
         <ZAvatar
-          value={avatar}
           width={ZSizeFixed.Small}
           height={ZSizeFixed.Small}
+          {...AvatarProps}
+          value={avatar}
           display="block"
         />
       }
