@@ -1,3 +1,4 @@
+import type { ZDeviceValue, ZSizeGap } from "@zthun/fashion-tailor";
 import {
   createSizeChartVariedCss,
   ZDeviceValues,
@@ -5,12 +6,7 @@ import {
   ZSizeVaried,
   ZSizeVoid,
 } from "@zthun/fashion-tailor";
-import {
-  css,
-  cssJoinDefined,
-  firstDefined,
-  ZOrientation,
-} from "@zthun/helpful-fn";
+import { css, cssJoinDefined, ZOrientation } from "@zthun/helpful-fn";
 import type { Property } from "csstype";
 
 import type { IZComponentDomEvents } from "../component/component-dom-events.mjs";
@@ -38,28 +34,28 @@ export interface IZStack
     IZComponentHeight<ZSizeVaried>,
     IZComponentTabIndex {
   /**
-   * The Flexbox alignment rules.
+   * The Flexbox alignment rules, optionally configured by breakpoint.
    */
   align?: {
-    items?: Property.AlignItems;
-    content?: Property.AlignContent;
+    items?: ZDeviceValue<Property.AlignItems>;
+    content?: ZDeviceValue<Property.AlignContent>;
   };
   /**
-   * The spacing between items.
+   * The spacing between items, optionally configured by breakpoint.
    */
-  gap?: ZSizeFixed | ZSizeVoid;
+  gap?: ZDeviceValue<ZSizeGap>;
   /**
-   * The Flexbox justification rules.
+   * The Flexbox justification rules, optionally configured by breakpoint.
    */
-  justify?: { content?: Property.JustifyContent };
+  justify?: { content?: ZDeviceValue<Property.JustifyContent> };
   /**
    * Uses an inline flex container when enabled.
    */
   inline?: boolean;
   /**
-   * Controls whether items can wrap onto additional lines.
+   * Controls whether items can wrap onto additional lines at each breakpoint.
    */
-  wrap?: Property.FlexWrap;
+  wrap?: ZDeviceValue<Property.FlexWrap>;
 }
 
 const DimensionChart = createSizeChartVariedCss();
@@ -90,44 +86,64 @@ export function ZStack(props: IZStack) {
   const tailor = useFashionTailor();
   const _display = inline ? "inline-flex" : "flex";
   const _direction = orientation === ZOrientation.Horizontal ? "row" : "column";
-  const _gap = tailor.gap(firstDefined(ZSizeVoid.None, gap));
-  const _alignItems = firstDefined("stretch", align?.items);
-  const _alignContent = firstDefined("normal", align?.content);
-  const _justifyContent = firstDefined("start", justify?.content);
-  const _wrap = firstDefined("nowrap", wrap);
+  const _gap = new ZDeviceValues(gap, ZSizeVoid.None);
+  const _alignItems = new ZDeviceValues(align?.items, "stretch");
+  const _alignContent = new ZDeviceValues(align?.content, "normal");
+  const _justifyContent = new ZDeviceValues(justify?.content, "start");
+  const _wrap = new ZDeviceValues(wrap, "nowrap");
   const _width = new ZDeviceValues(width, ZSizeVaried.Default);
   const _height = new ZDeviceValues(height, ZSizeVaried.Default);
 
   const _className = useCss(css`
     & {
-      align-content: ${_alignContent};
-      align-items: ${_alignItems};
+      align-content: ${_alignContent.xl};
+      align-items: ${_alignItems.xl};
       display: ${_display};
       flex-direction: ${_direction};
-      flex-wrap: ${_wrap};
-      gap: ${_gap};
+      flex-wrap: ${_wrap.xl};
+      gap: ${tailor.gap(_gap.xl)};
       height: ${DimensionChart[_height.xl]};
-      justify-content: ${_justifyContent};
+      justify-content: ${_justifyContent.xl};
       width: ${DimensionChart[_width.xl]};
     }
 
     ${device.break(ZSizeFixed.Large)} {
+      align-content: ${_alignContent.lg};
+      align-items: ${_alignItems.lg};
+      flex-wrap: ${_wrap.lg};
+      gap: ${tailor.gap(_gap.lg)};
       height: ${DimensionChart[_height.lg]};
+      justify-content: ${_justifyContent.lg};
       width: ${DimensionChart[_width.lg]};
     }
 
     ${device.break(ZSizeFixed.Medium)} {
+      align-content: ${_alignContent.md};
+      align-items: ${_alignItems.md};
+      flex-wrap: ${_wrap.md};
+      gap: ${tailor.gap(_gap.md)};
       height: ${DimensionChart[_height.md]};
+      justify-content: ${_justifyContent.md};
       width: ${DimensionChart[_width.md]};
     }
 
     ${device.break(ZSizeFixed.Small)} {
+      align-content: ${_alignContent.sm};
+      align-items: ${_alignItems.sm};
+      flex-wrap: ${_wrap.sm};
+      gap: ${tailor.gap(_gap.sm)};
       height: ${DimensionChart[_height.sm]};
+      justify-content: ${_justifyContent.sm};
       width: ${DimensionChart[_width.sm]};
     }
 
     ${device.break(ZSizeFixed.ExtraSmall)} {
+      align-content: ${_alignContent.xs};
+      align-items: ${_alignItems.xs};
+      flex-wrap: ${_wrap.xs};
+      gap: ${tailor.gap(_gap.xs)};
       height: ${DimensionChart[_height.xs]};
+      justify-content: ${_justifyContent.xs};
       width: ${DimensionChart[_width.xs]};
     }
   `);
