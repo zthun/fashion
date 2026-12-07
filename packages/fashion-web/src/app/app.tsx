@@ -86,6 +86,7 @@ export function ZFashionApp() {
               <ZLink
                 href={ZFashionRouteGithub.path}
                 target="_blank"
+                name={ZFashionRouteGithub.name}
                 label={
                   <ZIconFontAwesome
                     family="brands"
