@@ -51,9 +51,10 @@ the [theme guide](./src/theme/README.md) for an example.
 | [choice](./src/choice/README.md)                         | Choose one or more values from a list of options.                                      |
 | [component](./src/component/README.md)                   | Compose shared TypeScript prop interfaces for custom components.                       |
 | [content-title](./src/content-title/README.md)           | Arrange a heading, subheading, avatar, and optional surrounding content.               |
+| [Device](./src/device/README.md)                         | Read the viewport's device size and resolve breakpoint-specific values.                |
 | [dialog](./src/dialog/README.md)                         | Display content in a modal, drawer, or popup backed by the native dialog element.      |
 | [divider](./src/divider/README.md)                       | Separate sections with a horizontal rule styled from the current theme.                |
-| [Explorer](./src/explorer/README.md)                     | Lay out main content next to a collapsible sidebar.                                    |
+| [Explorer](./src/explorer/README.md)                     | Lay out main content with a collapsible sidebar and an optional header banner.         |
 | [Explorer Tree](./src/explorer-tree/README.md)           | Organize sidebar navigation into branches and selectable leaves.                       |
 | [form](./src/form/README.md)                             | Edit an object through metadata-driven fields and commit or reset its draft.           |
 | [full-screen](./src/full-screen/README.md)               | Fill the containing positioned element with a padded content region.                   |
@@ -77,6 +78,7 @@ the [theme guide](./src/theme/README.md) for an example.
 | [theme](./src/theme/README.md)                           | Provide colors, spacing, and device breakpoints to Fashion components.                 |
 | [tile](./src/tile/README.md)                             | Display an interactive themed box for a selectable action or item.                     |
 | [typography](./src/typography/README.md)                 | Display headings and text with consistent sizes, weights, and theme colors.            |
+| [Visibility](./src/visibility/README.md)                 | Conditionally render content using booleans or breakpoint-specific values.             |
 | [wizard](./src/wizard/README.md)                         | Guide users through a series of pages with Previous, Next, and Finish controls.        |
 | [you-tube](./src/you-tube/README.md)                     | Embed a YouTube video in a responsive container with a 16:9 aspect ratio.              |
 

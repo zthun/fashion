@@ -19,7 +19,7 @@ import { ZSizeFixed } from "@zthun/fashion-tailor";
 import { ZOrientation } from "@zthun/helpful-fn";
 import { useState } from "react";
 
-import { ZFashionRouteBoutique, ZFashionRouteWizard } from "../../routes.mjs";
+import { ZFashionRouteTheme, ZFashionRouteWizard } from "../../routes.mjs";
 
 /**
  * Demonstrates moving through a sequence of wizard pages.
@@ -55,7 +55,7 @@ export function ZWizardPage() {
         height: ZSizeFixed.ExtraLarge,
       }}
       FinishButtonProps={{
-        onClick: () => navigate(`/${ZFashionRouteBoutique.path}`),
+        onClick: () => navigate(`/${ZFashionRouteTheme.path}`),
       }}
     >
       <div data-name="Description" data-description="What is a wizard?">

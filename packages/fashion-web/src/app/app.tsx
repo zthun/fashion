@@ -1,13 +1,19 @@
 import {
+  useFashionTheme,
   ZExplorer,
   ZFashionThemeContext,
+  ZIconFontAwesome,
+  ZLink,
   ZNavigate,
   ZNotFound,
   ZRoute,
   ZRouteMap,
+  ZStack,
   ZStyled,
 } from "@zthun/fashion-boutique";
+import { ZSizeFixed } from "@zthun/fashion-tailor";
 import ZThemeDark from "@zthun/fashion-theme-dark";
+import { ZOrientation } from "@zthun/helpful-fn";
 
 import { ZAlertPage } from "../boutique/alert/alert-page.js";
 import { ZBooleanPage } from "../boutique/boolean/boolean-page.js";
@@ -40,6 +46,7 @@ import {
   ZFashionRouteChoice,
   ZFashionRouteDrawer,
   ZFashionRouteForm,
+  ZFashionRouteGithub,
   ZFashionRouteGridView,
   ZFashionRouteImage,
   ZFashionRouteList,
@@ -58,16 +65,40 @@ import { ZThemePage } from "../theme/theme-page.js";
 import { ZFashionSidebar } from "./sidebar.js";
 
 /**
- * Represents the root entry point into the application.
+ * Renders the demo routes in an Explorer layout with a GitHub profile link in the header.
  *
  * @returns
- *        The jsx to render the fashion web application.
+ *        The themed application shell and route content.
  */
 export function ZFashionApp() {
+  const { secondary } = useFashionTheme();
+
   return (
     <ZFashionThemeContext value={ZThemeDark}>
       <ZStyled className="ZFashionApp-root">
-        <ZExplorer sidebar={<ZFashionSidebar />}>
+        <ZExplorer
+          sidebar={<ZFashionSidebar />}
+          heading={
+            <ZStack
+              orientation={ZOrientation.Horizontal}
+              justify={{ content: "end" }}
+            >
+              <ZLink
+                href={ZFashionRouteGithub.path}
+                target="_blank"
+                name={ZFashionRouteGithub.name}
+                label={
+                  <ZIconFontAwesome
+                    family="brands"
+                    name="github"
+                    fashion={secondary}
+                    width={ZSizeFixed.Small}
+                  />
+                }
+              />
+            </ZStack>
+          }
+        >
           <ZRouteMap>
             <ZRoute path={ZFashionRouteTheme.path} element={<ZThemePage />} />
             <ZRoute path={ZFashionRouteAlert.path} element={<ZAlertPage />} />

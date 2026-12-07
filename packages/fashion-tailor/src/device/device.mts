@@ -2,14 +2,15 @@ import type { ZSizeChartFixed } from "../fixed/size-fixed.mjs";
 import { ZSizeFixed } from "../fixed/size-fixed.mjs";
 
 /**
- * Generates CSS media queries for named device widths.
+ * Provides maximum viewport widths in pixels by fixed device size and generates CSS media queries.
  */
-export interface IZFashionDevice {
+export interface IZFashionDevice extends ZSizeChartFixed<number> {
   /**
    * Builds a maximum-width screen media query.
    *
    * @param size -
    *        The breakpoint whose width to use.
+   *
    * @returns
    *        The CSS media query.
    */
@@ -17,25 +18,40 @@ export interface IZFashionDevice {
 }
 
 /**
- * Generates CSS media queries using a configurable width chart.
+ * Provides the default device widths and generates CSS media queries.
  */
 export class ZFashionDevice implements IZFashionDevice {
-  /**
-   * The maximum screen width for each fixed size, expressed as a CSS dimension.
-   */
-  public breakpoints: ZSizeChartFixed<string> = {
-    [ZSizeFixed.ExtraSmall]: "600px",
-    [ZSizeFixed.Small]: "900px",
-    [ZSizeFixed.Medium]: "1200px",
-    [ZSizeFixed.Large]: "1536px",
-    [ZSizeFixed.ExtraLarge]: "Infinity",
-  };
+  /** The maximum extra-small viewport width in pixels. */
+  public get [ZSizeFixed.ExtraSmall](): number {
+    return 600;
+  }
+
+  /** The maximum small viewport width in pixels. */
+  public get [ZSizeFixed.Small](): number {
+    return 900;
+  }
+
+  /** The maximum medium viewport width in pixels. */
+  public get [ZSizeFixed.Medium](): number {
+    return 1200;
+  }
+
+  /** The maximum large viewport width in pixels. */
+  public get [ZSizeFixed.Large](): number {
+    return 1536;
+  }
+
+  /** The unbounded extra-large viewport width, represented by `Infinity`. */
+  public get [ZSizeFixed.ExtraLarge](): number {
+    return Infinity;
+  }
 
   /**
    * {@inheritDoc IZFashionDevice.break}
    */
   public break(size: ZSizeFixed): string {
-    const width = this.breakpoints[size];
+    const isXl = size === ZSizeFixed.ExtraLarge;
+    const width = isXl ? "Infinity" : `${this[size]}px`;
     return `@media only screen and (max-width: ${width})`;
   }
 }

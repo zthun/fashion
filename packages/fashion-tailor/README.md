@@ -4,8 +4,9 @@ Sizing utilities for web page elements. The package includes size enums, size
 chart generators, spacing helpers, and responsive breakpoints.
 
 `ZFashionTailor` converts sizes into CSS values for gaps, border thickness, and
-corner rounding. `ZFashionDevice` generates media queries, and `ZDeviceValues`
-resolves values for different device sizes.
+corner rounding. `ZFashionDevice` exposes numeric viewport limits for each
+device size and generates media queries. `ZDeviceValues` resolves values for
+different device sizes.
 
 ## Installation
 
@@ -23,7 +24,7 @@ Import the public exports shown in each feature guide from
 
 | Feature                          | Description                                                                   |
 | -------------------------------- | ----------------------------------------------------------------------------- |
-| [device](./src/device/README.md) | Define responsive breakpoints and resolve values for different device sizes.  |
+| [device](./src/device/README.md) | Read numeric breakpoints and resolve values for different device sizes.       |
 | [fixed](./src/fixed/README.md)   | Map fixed size presets to numeric scales and CSS dimensions.                  |
 | [tailor](./src/tailor/README.md) | Convert size presets into CSS spacing, border thickness, and corner rounding. |
 | [varied](./src/varied/README.md) | Describe dimensions that depend on available space or content.                |

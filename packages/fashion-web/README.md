@@ -6,7 +6,8 @@ A React demo website for the Fashion system. It showcases components from
 
 The site includes interactive examples of form controls, layout components,
 dialogs, navigation, typography, loading indicators, and embedded YouTube
-videos.
+videos. Browse the examples in the Explorer sidebar or use the header's GitHub
+link to open the maintainer's profile.
 
 ## Run from the repository
 

@@ -15,7 +15,7 @@ import { ZIconFontAwesome } from "../icon/icon-font-awesome.js";
 import { ZStack } from "../stack/stack.js";
 import { useFashionTailor, useFashionTheme } from "../theme/fashion.mjs";
 import { useCss } from "../theme/styled.js";
-import { ZSubtitle } from "../typography/typography.js";
+import { ZParagraph } from "../typography/typography.js";
 
 /**
  * Props that apply to leaf nodes in an Explorer tree.
@@ -218,9 +218,9 @@ export function ZExplorerTreeNode({
 
   const renderHeading = () => {
     return heading == null || !isExplorerExpanded ? null : (
-      <ZSubtitle className="ZExplorerTreeNode-heading" compact Element="div">
+      <ZParagraph className="ZExplorerTreeNode-heading" compact Element="div">
         {heading}
-      </ZSubtitle>
+      </ZParagraph>
     );
   };
 

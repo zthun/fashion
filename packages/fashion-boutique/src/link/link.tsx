@@ -73,6 +73,7 @@ export function ZLink(props: IZLink) {
       data-name={name}
       target={target}
       role="link"
+      aria-label={name}
     >
       <ZParagraph Element="div" compact>
         {label}
