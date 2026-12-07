@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [15.2.0](https://github.com/zthun/fashion/compare/v15.1.0...v15.2.0) (2026-12-07)
+
+### Features
+
+- you can now grab the widths of a fashion device ([bd79eeb](https://github.com/zthun/fashion/commit/bd79eeb73af47d7c1a0ef8edc66a497b19dc567e))
+
 # [15.1.0](https://github.com/zthun/fashion/compare/v15.0.4...v15.1.0) (2026-11-29)
 
 **Note:** Version bump only for package @zthun/fashion-tailor

@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [15.2.0](https://github.com/zthun/fashion/compare/v15.1.0...v15.2.0) (2026-12-07)
+
+### Bug Fixes
+
+- link now sets aria-label to the name if it is set ([a8b88b5](https://github.com/zthun/fashion/commit/a8b88b5c7be5199c5af149f671d55b52c78e2e92))
+
+### Features
+
+- explorer can now have a header ([e8a9556](https://github.com/zthun/fashion/commit/e8a95561443c35c11acb8f03e443dde804093421))
+- grid align and justify now support device values ([b5995fd](https://github.com/zthun/fashion/commit/b5995fde1a8442e070dbfdeec3abd1868c4d5303))
+- hidden and visible can control whether content is rendered ([268231c](https://github.com/zthun/fashion/commit/268231ca7f86d626c82244c5faa960180ff4aad5))
+- stack props now support device values ([3ebc024](https://github.com/zthun/fashion/commit/3ebc02475865844cc8ef7c69ceb78fbdf62a469e))
+- use device width calculates what device size the page is on ([227a204](https://github.com/zthun/fashion/commit/227a2048c0102321a085d1d0f65040194da9a3bc))
+- you can now configure avatars for routes ([07405ee](https://github.com/zthun/fashion/commit/07405ee9746d75db30f3c94ca168902dd6b97b92))
+
 # [15.1.0](https://github.com/zthun/fashion/compare/v15.0.4...v15.1.0) (2026-11-29)
 
 ### Bug Fixes

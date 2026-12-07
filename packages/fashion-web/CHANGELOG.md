@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [15.2.0](https://github.com/zthun/fashion/compare/v15.1.0...v15.2.0) (2026-12-07)
+
+### Bug Fixes
+
+- icon sizes now all match ([288f4be](https://github.com/zthun/fashion/commit/288f4be024c91ecad3f4fd89ac6d05364d895f12))
+- link now sets aria-label to the name if it is set ([a8b88b5](https://github.com/zthun/fashion/commit/a8b88b5c7be5199c5af149f671d55b52c78e2e92))
+- wizard page now navigates back to something meaningful ([010a081](https://github.com/zthun/fashion/commit/010a08198ec038775aed3db02d5f22bd9e70dd43))
+
 # [15.1.0](https://github.com/zthun/fashion/compare/v15.0.4...v15.1.0) (2026-11-29)
 
 ### Features

@@ -1,6 +1,6 @@
 {
   "stream": true,
-  "version": "15.1.0",
+  "version": "15.2.0",
   "nx": true,
   "command": {
     "publish": {
