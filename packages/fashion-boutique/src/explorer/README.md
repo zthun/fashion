@@ -3,8 +3,9 @@
 [Back to Fashion Boutique](../../README.md)
 
 Lay out an application with a collapsible navigation sidebar, an optional header
-banner, and a main content area. On smaller screens, the expanded sidebar
-overlays the content and a backdrop lets users close it.
+banner, and a main content area. Above `md`, the sidebar opens alongside the
+main content as a drawer. At `md` or below, it opens over the content as a
+flyout and a backdrop lets users close it.
 
 ## Exports
 
@@ -17,9 +18,10 @@ overlays the content and a backdrop lets users close it.
 | [`IZExplorerApi`](./use-explorer.mts#L6)          | Interface | The Explorer sidebar state and control exposed to descendants.                                        |
 | [`ZExplorerComponentModel`](./explorer.cm.mts#L8) | Class     | Inspects the Explorer layout and controls the sidebar in component tests.                             |
 
-The sidebar starts collapsed by default. To control it from a parent, set
-`expanded` and update it in `onExpandedChange`. Descendants can use
-`useExplorer()` to read the state and call `toggle()` or `toggle(true)`.
+By default, the sidebar starts expanded above `md` and collapsed at `md` or
+below. To control it from a parent, set `expanded` and update it in
+`onExpandedChange`. Descendants can use `useExplorer()` to read the state and
+call `toggle()` or `toggle(true)`.
 
 Pass a `heading` to render a banner above the main content. It can contain text,
 links, or other React content.

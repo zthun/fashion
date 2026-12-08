@@ -6,15 +6,21 @@ import {
   ZCircusDestroy,
 } from "@zthun/cirque";
 import { ZCircusSetupRenderer } from "@zthun/cirque-du-react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { ZFashionDevice } from "@zthun/fashion-tailor";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ZExplorerComponentModel } from "./explorer.cm.mjs";
 import type { IZExplorer } from "./explorer.js";
 import { ZExplorer } from "./explorer.js";
 
 describe("ZExplorer", () => {
+  const device = new ZFashionDevice();
   let _renderer: IZCircusSetup;
   let _driver: IZCircusDriver;
+
+  beforeEach(() => {
+    vi.stubGlobal("innerWidth", device.xl);
+  });
 
   afterEach(() => ZCircusDestroy.sequential(_driver, _renderer));
 
@@ -58,8 +64,39 @@ describe("ZExplorer", () => {
   });
 
   describe("Expansion", () => {
+    it.each([device.md + 1, device.lg + 1])(
+      "should start expanded at %i pixels above md",
+      async (width) => {
+        // Arrange.
+        vi.stubGlobal("innerWidth", width);
+        const target = await createTestTarget();
+
+        // Act.
+        const actual = await target.expanded();
+
+        // Assert.
+        expect(actual).toBe(true);
+      },
+    );
+
+    it.each([device.md, device.sm, device.xs])(
+      "should start collapsed at %i pixels on md or smaller viewports",
+      async (width) => {
+        // Arrange.
+        vi.stubGlobal("innerWidth", width);
+        const target = await createTestTarget();
+
+        // Act.
+        const actual = await target.expanded();
+
+        // Assert.
+        expect(actual).toBe(false);
+      },
+    );
+
     it("should be expanded when the expanded prop is true", async () => {
       // Arrange.
+      vi.stubGlobal("innerWidth", device.md);
       const target = await createTestTarget({ expanded: true });
 
       // Act.
@@ -71,6 +108,7 @@ describe("ZExplorer", () => {
 
     it("should be collapsed when the expanded prop is false", async () => {
       // Arrange.
+      vi.stubGlobal("innerWidth", device.md + 1);
       const target = await createTestTarget({ expanded: false });
 
       // Act.
@@ -125,6 +163,7 @@ describe("ZExplorer", () => {
   describe("Backdrop", () => {
     it("should close the sidebar when clicked", async () => {
       // Arrange.
+      vi.stubGlobal("innerWidth", device.sm);
       const target = await createTestTarget();
       await target.open();
 
