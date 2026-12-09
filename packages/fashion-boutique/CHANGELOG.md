@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [15.2.2](https://github.com/zthun/fashion/compare/v15.2.1...v15.2.2) (2026-12-09)
+
+### Bug Fixes
+
+- export chip component ([3b63eaf](https://github.com/zthun/fashion/commit/3b63eaffcb8bb841b08380f7a2dc37cd8c67bed2))
+
 ## [15.2.1](https://github.com/zthun/fashion/compare/v15.2.0...v15.2.1) (2026-12-09)
 
 ### Bug Fixes

@@ -1,6 +1,6 @@
 {
   "name": "@zthun/fashion-web",
-  "version": "15.2.1",
+  "version": "15.2.2",
   "description": "A react website that demos the fashion components.",
   "type": "module",
   "repository": {
@@ -25,10 +25,10 @@
     "@zthun/cirque": "^7.2.17",
     "@zthun/cirque-du-react": "^7.2.17",
     "@zthun/cirque-du-selenium": "^7.2.17",
-    "@zthun/fashion-boutique": "^15.2.1",
-    "@zthun/fashion-tailor": "^15.2.1",
-    "@zthun/fashion-theme": "^15.2.1",
-    "@zthun/fashion-theme-dark": "^15.2.1",
+    "@zthun/fashion-boutique": "^15.2.2",
+    "@zthun/fashion-tailor": "^15.2.2",
+    "@zthun/fashion-theme": "^15.2.2",
+    "@zthun/fashion-theme-dark": "^15.2.2",
     "@zthun/helpful-brands": "^11.1.0",
     "@zthun/helpful-fn": "^11.1.0",
     "@zthun/helpful-query": "^11.1.0",
