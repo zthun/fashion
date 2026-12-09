@@ -34,6 +34,8 @@ export * from "./chart/chart.cm.mjs";
 export * from "./chart/chart.mjs";
 export * from "./chart/chart-progress.js";
 export * from "./chart/data-point.mjs";
+export * from "./chip/chip.cm.mjs";
+export * from "./chip/chip.js";
 export * from "./choice/choice.cm.mjs";
 export * from "./choice/choice.js";
 export * from "./choice/choice-option.cm.mjs";
