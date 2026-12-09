@@ -13,6 +13,8 @@ import { ZBanner } from "../banner/banner.js";
 import { ZBox } from "../box/box.js";
 import type { IZComponentHeading } from "../component/component-heading.mjs";
 import type { IZComponentHierarchy } from "../component/component-hierarchy.mjs";
+import { useDeviceValue } from "../device/use-device-value.mjs";
+import { useDeviceWidth } from "../device/use-device-width.mjs";
 import { ZIconFontAwesome } from "../icon/icon-font-awesome.js";
 import { ZStack } from "../stack/stack.js";
 import {
@@ -31,7 +33,10 @@ import { ZExplorerContext } from "./use-explorer.mjs";
 export interface IZExplorer
   extends IZComponentHierarchy, Pick<IZComponentHeading, "heading"> {
   /**
-   * The controlled expansion state. An uncontrolled sidebar starts collapsed.
+   * The controlled expansion state.
+   *
+   * An uncontrolled sidebar starts expanded
+   * above `md` and collapsed at `md` or below.
    */
   expanded?: boolean;
 
@@ -50,7 +55,7 @@ export interface IZExplorer
  * Renders an optional header banner above the main
  * content and a collapsible sidebar alongside it.
  *
- * On smaller screens the expanded sidebar overlays the content.
+ * At `md` or below, the expanded sidebar overlays the content.
  *
  * @param props -
  *        The sidebar content, optional banner heading, main
@@ -63,10 +68,12 @@ export function ZExplorer({
   onExpandedChange,
   sidebar,
 }: IZExplorer) {
+  const dw = useDeviceWidth();
+  const _initial = useDeviceValue(dw, { xl: true, md: false });
   const [_expanded, setExpanded] = useAmbassadorState(
     expanded,
     onExpandedChange,
-    false,
+    _initial,
   );
 
   const toggle = useCallback(
