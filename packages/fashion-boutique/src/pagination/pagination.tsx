@@ -171,7 +171,6 @@ export function ZPagination(props: IZPagination) {
   return (
     <ZBox
       className={cssJoinDefined("ZPagination-root", className)}
-      fashion={component}
       padding={ZSizeFixed.ExtraSmall}
       border={{ radius: ZSizeFixed.ExtraSmall }}
     >
