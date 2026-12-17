@@ -97,7 +97,7 @@ export function ZExplorerTreeNode({
   const picker = new ZColorPicker(primary);
   const childrenRef = useRef<HTMLDivElement>(createDummyElement());
 
-  const { expanded: isExplorerExpanded, toggle } = useExplorer();
+  const { expanded: isExplorerExpanded, overlay, toggle } = useExplorer();
   const [_expanded, setExpanded] = useAmbassadorState(
     expanded,
     onExpandedChange,
@@ -185,9 +185,12 @@ export function ZExplorerTreeNode({
       e.preventDefault();
 
       if (isLeaf) {
-        // A leaf node just gets activated.  There's no need to open
-        // the parent explorer.
         onActivate?.(e);
+
+        if (overlay && isExplorerExpanded) {
+          toggle?.(false);
+        }
+
         return;
       }
 
@@ -203,7 +206,7 @@ export function ZExplorerTreeNode({
 
       setExpanded((e) => !e);
     },
-    [onActivate, isLeaf, setExpanded, toggle, isExplorerExpanded],
+    [onActivate, isLeaf, setExpanded, toggle, isExplorerExpanded, overlay],
   );
 
   const { onKey, tabIndex } = useKeyboardActivate(
