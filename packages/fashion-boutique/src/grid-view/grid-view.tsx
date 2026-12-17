@@ -123,6 +123,7 @@ export function ZGridView<T = any>(props: IZGridView<T>) {
       {heading}
       {subHeading}
       <ZSuspenseProgress
+        height={ZSizeFixed.ExtraSmall}
         {...SuspenseProps}
         name="grid-loading"
         disabled={!isStateLoading(data)}
