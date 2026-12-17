@@ -1,6 +1,5 @@
 import {
   ZAvatar,
-  ZDivider,
   ZExplorerTreeNode,
   ZExplorerTreeNodeRoute,
   ZFlex,
@@ -20,7 +19,7 @@ import {
  */
 export function ZFashionSidebar() {
   return (
-    <ZStack height={ZSizeVaried.Full}>
+    <ZStack height={ZSizeVaried.Full} gap={ZSizeFixed.Medium}>
       <ZExplorerTreeNode
         nonInteractive
         avatar={
@@ -32,7 +31,6 @@ export function ZFashionSidebar() {
         }
         heading={ZFashionRouteHome.name}
       />
-      <ZDivider />
       <ZFlex grow={1}>
         <ZExplorerTreeNodeRoute value={ZFashionRouteTheme} />
         <ZExplorerTreeNode
@@ -40,6 +38,7 @@ export function ZFashionSidebar() {
             <ZAvatar
               value={ZFashionRouteBoutique.avatar}
               width={ZSizeFixed.Small}
+              height={ZSizeFixed.Small}
             />
           }
           heading={ZFashionRouteBoutique.name}

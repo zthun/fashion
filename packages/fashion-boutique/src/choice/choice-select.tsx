@@ -61,7 +61,7 @@ export function ZChoiceSelect<O = any, V = O>(props: IZChoice<O, V>) {
       background: ${component.idle.background};
       border-radius: ${tailor.rounding(ZSizeFixed.ExtraSmall)};
       border-style: solid;
-      border-width: ${tailor.thickness(ZSizeFixed.Medium)};
+      border-width: ${tailor.thickness(ZSizeFixed.ExtraSmall)};
       color: ${component.idle.contrast};
       cursor: pointer;
       display: flex;

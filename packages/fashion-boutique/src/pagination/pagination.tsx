@@ -19,7 +19,7 @@ import { ZGrid } from "../grid/grid.js";
 import { ZIconFontAwesome } from "../icon/icon-font-awesome.js";
 import { ZNumberInput } from "../number/number-input.js";
 import { ZStack } from "../stack/stack.js";
-import { ZSuspenseProgress } from "../suspense/suspense-progress.js";
+import { ZSuspenseRotate } from "../suspense/suspense-rotate.js";
 import { useFashionTheme } from "../theme/fashion.mjs";
 import { ZCaption } from "../typography/typography.js";
 
@@ -75,7 +75,7 @@ export function ZPagination(props: IZPagination) {
     sizes = DefaultSizes,
   } = props;
 
-  const { error, component } = useFashionTheme();
+  const { warning } = useFashionTheme();
 
   const [request, setRequest] = useAmbassadorState(
     value,
@@ -90,21 +90,16 @@ export function ZPagination(props: IZPagination) {
 
   const renderError = (e: Error) => {
     return (
-      <ZBox
-        className="ZPagination-error"
-        fashion={error}
-        padding={ZSizeFixed.ExtraSmall}
-        border={{ width: ZSizeFixed.ExtraSmall }}
-        data-name="error"
-      >
+      <ZBox className="ZPagination-error" data-name="error">
         <ZGrid
           columns="auto 1fr"
           align={{ items: "center" }}
           gap={ZSizeFixed.ExtraSmall}
         >
           <ZIconFontAwesome
-            name="exclamation-circle"
-            width={ZSizeFixed.Small}
+            name="exclamation"
+            width={ZSizeFixed.ExtraSmall}
+            fashion={warning}
           />
           <ZCaption className="ZPagination-error-message" compact>
             {e.message}
@@ -171,12 +166,20 @@ export function ZPagination(props: IZPagination) {
   return (
     <ZBox
       className={cssJoinDefined("ZPagination-root", className)}
-      fashion={component}
       padding={ZSizeFixed.ExtraSmall}
       border={{ radius: ZSizeFixed.ExtraSmall }}
     >
-      <ZSuspenseProgress disabled={!isStateLoading(count)} />
-      <ZAsyncDataError value={count}>{renderError}</ZAsyncDataError>
+      <ZStack
+        orientation={ZOrientation.Horizontal}
+        justify={{ content: "end" }}
+      >
+        <ZSuspenseRotate
+          width={ZSizeFixed.ExtraSmall}
+          disabled={!isStateLoading(count)}
+        />
+        <ZAsyncDataError value={count}>{renderError}</ZAsyncDataError>
+      </ZStack>
+
       <ZAsyncDataLoaded value={count}>{renderPagination}</ZAsyncDataLoaded>
     </ZBox>
   );
