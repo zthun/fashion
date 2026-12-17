@@ -69,11 +69,11 @@ export function ZExplorer({
   sidebar,
 }: IZExplorer) {
   const dw = useDeviceWidth();
-  const _initial = useDeviceValue(dw, { xl: true, md: false });
+  const overlay = useDeviceValue(dw, { xl: false, md: true });
   const [_expanded, setExpanded] = useAmbassadorState(
     expanded,
     onExpandedChange,
-    _initial,
+    !overlay,
   );
 
   const toggle = useCallback(
@@ -159,7 +159,7 @@ export function ZExplorer({
   `);
 
   return (
-    <ZExplorerContext value={{ expanded: _expanded, toggle }}>
+    <ZExplorerContext value={{ expanded: _expanded, overlay, toggle }}>
       <div
         className={cssJoinDefined("ZExplorer-root", _className)}
         data-expanded={_expanded}

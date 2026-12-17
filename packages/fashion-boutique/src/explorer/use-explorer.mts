@@ -10,6 +10,11 @@ export interface IZExplorerApi {
   expanded?: boolean;
 
   /**
+   * Whether the expanded sidebar overlays the main content.
+   */
+  overlay?: boolean;
+
+  /**
    * Flips the sidebar when called without an argument, or sets the requested expansion state.
    */
   toggle?: (expanded?: boolean) => void;
