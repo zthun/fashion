@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [15.3.0](https://github.com/zthun/fashion/compare/v15.2.3...v15.3.0) (2026-12-17)
+
+### Bug Fixes
+
+- border width should be xs for form components ([cac422d](https://github.com/zthun/fashion/commit/cac422dbe4a8eee287d5551c362a02b185976844))
+
+### Features
+
+- explorer tells you when has an overlay on an expanded sidebar ([9db9a5f](https://github.com/zthun/fashion/commit/9db9a5f0c5119eb906eb190f84a760719757fd39))
+- explorer tree node now closes the sidebar automatically ([0bf308f](https://github.com/zthun/fashion/commit/0bf308fd332c3b45b69ac9b5406760c441999b3e))
+
 ## [15.2.3](https://github.com/zthun/fashion/compare/v15.2.2...v15.2.3) (2026-12-16)
 
 **Note:** Version bump only for package @zthun/fashion-boutique

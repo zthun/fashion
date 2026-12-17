@@ -1,6 +1,6 @@
 {
   "name": "@zthun/fashion-boutique",
-  "version": "15.2.3",
+  "version": "15.3.0",
   "description": "A UI library for react components that are very fashionable.",
   "type": "module",
   "types": "dist/index.d.mts",
