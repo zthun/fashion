@@ -75,7 +75,7 @@ export function ZPagination(props: IZPagination) {
     sizes = DefaultSizes,
   } = props;
 
-  const { error, component } = useFashionTheme();
+  const { error } = useFashionTheme();
 
   const [request, setRequest] = useAmbassadorState(
     value,
