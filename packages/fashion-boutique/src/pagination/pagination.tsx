@@ -75,7 +75,7 @@ export function ZPagination(props: IZPagination) {
     sizes = DefaultSizes,
   } = props;
 
-  const { error } = useFashionTheme();
+  const { warning } = useFashionTheme();
 
   const [request, setRequest] = useAmbassadorState(
     value,
@@ -90,21 +90,16 @@ export function ZPagination(props: IZPagination) {
 
   const renderError = (e: Error) => {
     return (
-      <ZBox
-        className="ZPagination-error"
-        fashion={error}
-        padding={ZSizeFixed.ExtraSmall}
-        border={{ width: ZSizeFixed.ExtraSmall }}
-        data-name="error"
-      >
+      <ZBox className="ZPagination-error" data-name="error">
         <ZGrid
           columns="auto 1fr"
           align={{ items: "center" }}
           gap={ZSizeFixed.ExtraSmall}
         >
           <ZIconFontAwesome
-            name="exclamation-circle"
-            width={ZSizeFixed.Small}
+            name="exclamation"
+            width={ZSizeFixed.ExtraSmall}
+            fashion={warning}
           />
           <ZCaption className="ZPagination-error-message" compact>
             {e.message}
@@ -182,9 +177,9 @@ export function ZPagination(props: IZPagination) {
           width={ZSizeFixed.ExtraSmall}
           disabled={!isStateLoading(count)}
         />
+        <ZAsyncDataError value={count}>{renderError}</ZAsyncDataError>
       </ZStack>
 
-      <ZAsyncDataError value={count}>{renderError}</ZAsyncDataError>
       <ZAsyncDataLoaded value={count}>{renderPagination}</ZAsyncDataLoaded>
     </ZBox>
   );
