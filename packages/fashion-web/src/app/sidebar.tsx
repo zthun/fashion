@@ -38,6 +38,7 @@ export function ZFashionSidebar() {
             <ZAvatar
               value={ZFashionRouteBoutique.avatar}
               width={ZSizeFixed.Small}
+              height={ZSizeFixed.Small}
             />
           }
           heading={ZFashionRouteBoutique.name}
