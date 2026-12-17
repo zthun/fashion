@@ -19,7 +19,7 @@ import { ZGrid } from "../grid/grid.js";
 import { ZIconFontAwesome } from "../icon/icon-font-awesome.js";
 import { ZNumberInput } from "../number/number-input.js";
 import { ZStack } from "../stack/stack.js";
-import { ZSuspenseProgress } from "../suspense/suspense-progress.js";
+import { ZSuspenseRotate } from "../suspense/suspense-rotate.js";
 import { useFashionTheme } from "../theme/fashion.mjs";
 import { ZCaption } from "../typography/typography.js";
 
@@ -175,7 +175,16 @@ export function ZPagination(props: IZPagination) {
       padding={ZSizeFixed.ExtraSmall}
       border={{ radius: ZSizeFixed.ExtraSmall }}
     >
-      <ZSuspenseProgress disabled={!isStateLoading(count)} />
+      <ZStack
+        orientation={ZOrientation.Horizontal}
+        justify={{ content: "end" }}
+      >
+        <ZSuspenseRotate
+          width={ZSizeFixed.ExtraSmall}
+          disabled={!isStateLoading(count)}
+        />
+      </ZStack>
+
       <ZAsyncDataError value={count}>{renderError}</ZAsyncDataError>
       <ZAsyncDataLoaded value={count}>{renderPagination}</ZAsyncDataLoaded>
     </ZBox>
