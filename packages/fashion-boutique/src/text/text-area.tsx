@@ -91,7 +91,7 @@ export function ZTextArea(props: IZTextArea) {
       background: ${component.idle.background};
       border-radius: ${tailor.rounding(ZSizeFixed.ExtraSmall)};
       border-style: solid;
-      border-width: ${tailor.thickness(ZSizeFixed.Medium)};
+      border-width: ${tailor.thickness(ZSizeFixed.ExtraSmall)};
       display: flex;
       color: ${component.idle.contrast};
       gap: ${tailor.gap(ZSizeFixed.ExtraSmall)};
