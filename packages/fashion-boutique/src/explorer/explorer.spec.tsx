@@ -9,6 +9,8 @@ import { ZCircusSetupRenderer } from "@zthun/cirque-du-react";
 import { ZFashionDevice } from "@zthun/fashion-tailor";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ZExplorerTreeNodeComponentModel } from "../explorer-tree/explorer-tree-node.cm.js";
+import { ZExplorerTreeNode } from "../explorer-tree/explorer-tree-node.js";
 import { ZExplorerComponentModel } from "./explorer.cm.mjs";
 import type { IZExplorer } from "./explorer.js";
 import { ZExplorer } from "./explorer.js";
@@ -34,6 +36,33 @@ describe("ZExplorer", () => {
   };
 
   describe("Sidebar", () => {
+    it.each([
+      [device.md, false],
+      [device.md + 1, true],
+    ] as const)(
+      "should close on leaf activation only in overlay mode at %i pixels",
+      async (width, expanded) => {
+        // Arrange.
+        vi.stubGlobal("innerWidth", width);
+        const onActivate = vi.fn();
+        const sidebar = (
+          <ZExplorerTreeNode heading="Theme" onActivate={onActivate} />
+        );
+        const target = await createTestTarget({ sidebar });
+        await target.open();
+        const item = await ZCircusBy.first(
+          _driver,
+          ZExplorerTreeNodeComponentModel,
+        );
+
+        // Act.
+        await item.click();
+
+        // Assert.
+        expect(await target.expanded()).toBe(expanded);
+      },
+    );
+
     it("should render the content in the sidebar", async () => {
       // Arrange.
       const sidebar = "Sidebar content";
