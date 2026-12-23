@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [15.3.1](https://github.com/zthun/fashion/compare/v15.3.0...v15.3.1) (2026-12-23)
+
+**Note:** Version bump only for package @zthun/fashion-theme-dark
+
 ## [15.2.3](https://github.com/zthun/fashion/compare/v15.2.2...v15.2.3) (2026-12-16)
 
 **Note:** Version bump only for package @zthun/fashion-theme-dark
