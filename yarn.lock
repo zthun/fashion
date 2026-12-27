@@ -3977,6 +3977,7 @@ __metadata:
     "@zthun/helpful-fn": "npm:^11.3.4"
     "@zthun/helpful-query": "npm:^11.3.4"
     "@zthun/helpful-react": "npm:^11.3.4"
+    "@zthun/janitor-cli": "npm:^21.4.1"
     "@zthun/janitor-ts-config": "npm:^21.3.3"
     "@zthun/janitor-vite": "npm:^21.3.3"
     "@zthun/webigail-url": "npm:^5.2.4"
@@ -4079,6 +4080,19 @@ __metadata:
     "@zthun/helpful-fn": "npm:^11.3.4"
     reflect-metadata: "npm:^0.2.2"
   checksum: 10c0/7d07d6b32953f0b670652eece244d6906b0549d5c7f544efae40d7288ec4fc7416ce51a3c5e8e76ff62a779522a056302eb095683fc01d8b77de7700abe13f92
+  languageName: node
+  linkType: hard
+
+"@zthun/janitor-cli@npm:^21.4.1":
+  version: 21.4.1
+  resolution: "@zthun/janitor-cli@npm:21.4.1"
+  dependencies:
+    commander: "npm:^15.1.0"
+    lodash-es: "npm:^4.18.1"
+    ms: "npm:^2.1.3"
+  bin:
+    janitor: dist/main.js
+  checksum: 10c0/e92b0e15839a05084f19a99c9a618059c6a822f4702276274329dad0d39b34bdb75d6143516a86293294c9cddaa32142620f7f9fe8719db0c2c00a9de7e5c834
   languageName: node
   linkType: hard
 
@@ -4628,7 +4642,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commander@npm:^15.0.0":
+"commander@npm:^15.0.0, commander@npm:^15.1.0":
   version: 15.1.0
   resolution: "commander@npm:15.1.0"
   checksum: 10c0/dd1013291d3e8779c726313616fa23174abc962182d0894ac73017c55d8b1ffe4a72401d91a1173974050536576896dc5279db07d37f929dbad469a16a12c54e
