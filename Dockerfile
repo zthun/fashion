@@ -25,9 +25,3 @@ RUN --mount=type=secret,id=GIT_CREDENTIALS,dst=/root/.git-credentials,required=t
     --mount=type=secret,id=NPM_ID_TOKEN,env=NPM_ID_TOKEN,required=true \
     --mount=type=secret,id=GH_TOKEN,env=GH_TOKEN,required=true \
     CIRCLECI=true yarn release
-
-FROM node:lts-alpine AS fashion-web-install
-RUN npm install -g @zthun/fashion-web
-
-FROM nginx:bookworm AS fashion-web
-COPY --from=fashion-web-install /usr/local/lib/node_modules/@zthun/fashion-web/dist/. /usr/share/nginx/html/
